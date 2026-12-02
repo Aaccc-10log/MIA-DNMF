@@ -1,0 +1,76 @@
+{
+  "experiment_id": "c9d94a5757d7cc7d0a1f",
+  "dataset": "football",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1
+  },
+  "training_config": {
+    "data": "football",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "alpha": 0.1,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      12
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8869565217391304,
+      "NMI": 0.9057170904520115,
+      "ARI": 0.8443559428656009,
+      "AMI": 0.8750468706873814,
+      "PUR": 0.9130434782608695,
+      "F_score": 0.9872007978723404,
+      "Pair_F1": 0.8571428571428571
+    },
+    {
+      "ACC": 0.8869565217391304,
+      "NMI": 0.9051738614236978,
+      "ARI": 0.8409185447486588,
+      "AMI": 0.8742873482089408,
+      "PUR": 0.9130434782608695,
+      "F_score": 0.9869547154133776,
+      "Pair_F1": 0.8539534883720931
+    },
+    {
+      "ACC": 0.8,
+      "NMI": 0.8659053084791999,
+      "ARI": 0.7610944599042989,
+      "AMI": 0.8225367330975344,
+      "PUR": 0.8782608695652174,
+      "F_score": 0.979931717878258,
+      "Pair_F1": 0.7811080835603996
+    }
+  ],
+  "runtime": 6.763,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF/football/community/20261202_170309_659536",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_FullModel/logs/football_c9d94a5757d7cc7d0a1f.txt"
+}

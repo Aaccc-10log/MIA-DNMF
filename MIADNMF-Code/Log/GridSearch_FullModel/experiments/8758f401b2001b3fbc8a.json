@@ -1,0 +1,76 @@
+{
+  "experiment_id": "8758f401b2001b3fbc8a",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.1,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.01,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "alpha": 0.7,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5584768812330009,
+      "NMI": 0.012657145752223816,
+      "ARI": 0.012642309952466662,
+      "AMI": 0.012004033057292989,
+      "PUR": 0.5584768812330009,
+      "F_score": 0.5004213225865544,
+      "Pair_F1": 0.5122208202713425
+    },
+    {
+      "ACC": 0.5693563009972802,
+      "NMI": 0.018879395716360877,
+      "ARI": 0.018062804970706985,
+      "AMI": 0.01822725460472182,
+      "PUR": 0.5693563009972802,
+      "F_score": 0.4999262378627756,
+      "Pair_F1": 0.5180890283266074
+    },
+    {
+      "ACC": 0.5412511332728921,
+      "NMI": 0.004866267325045664,
+      "ARI": 0.005914626912144765,
+      "AMI": 0.004211164525446613,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.5002713021843135,
+      "Pair_F1": 0.5056054362093176
+    }
+  ],
+  "runtime": 6.83,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF/gene/community/20261202_173729_177854",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_FullModel/logs/gene_8758f401b2001b3fbc8a.txt"
+}

@@ -1,0 +1,76 @@
+{
+  "experiment_id": "c9d38e69eb5929fcfc71",
+  "dataset": "BZR",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.1
+  },
+  "training_config": {
+    "data": "BZR",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "alpha": 0.9,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      10
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.18841080185095654,
+      "NMI": 0.0019450467860628957,
+      "ARI": 5.196580611635191e-05,
+      "AMI": 0.00031376732545451843,
+      "PUR": 0.4662614821465571,
+      "F_score": 0.7231437049102524,
+      "Pair_F1": 0.20141498627757834
+    },
+    {
+      "ACC": 0.16147524000276262,
+      "NMI": 0.0015001278757995633,
+      "ARI": 1.1784908035267357e-05,
+      "AMI": -0.00010106092042653062,
+      "PUR": 0.4662614821465571,
+      "F_score": 0.730713841519944,
+      "Pair_F1": 0.17678380308557537
+    },
+    {
+      "ACC": 0.14400165757303682,
+      "NMI": 0.001380933831209802,
+      "ARI": -0.0002055197977501676,
+      "AMI": -0.00021266830320478678,
+      "PUR": 0.4662614821465571,
+      "F_score": 0.7326745755993963,
+      "Pair_F1": 0.16954864020513966
+    }
+  ],
+  "runtime": 8.663,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF/BZR/community/20261202_155715_925167",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_FullModel/logs/BZR_c9d38e69eb5929fcfc71.txt"
+}

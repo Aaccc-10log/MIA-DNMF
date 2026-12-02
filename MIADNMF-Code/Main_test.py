@@ -1,174 +1,120 @@
-import os.path as osp
-import torch
 import argparse
-import numpy as np 
-import logging
-import torch.nn.functional as F
+import csv
+import json
+import random
+from pathlib import Path
+from datetime import datetime
+import numpy as np
+import torch
+from sklearn.metrics.cluster import pair_confusion_matrix
 from Getgraph.dataset import Dataset
-from Model.Model import MyModel
 from Metrics.evaluate import clusterscores
-import matplotlib.pyplot as plt
-from Pretrainer.Pretrainer import PreTrainer
-from Model.Model import MyModel, Attention
-from Model.function import k_means
-from Param.Getparam import Getparam
+from TestModel import CADDNMF, get_config
+from TestModel.Config import DEFAULT_CONFIG
 
-def row_square_normalize(H, eps=1e-8):
-    # 计算每行的平方和 [n,]
-    row_norms = torch.sum(H ** 2, dim=1, keepdim=True)  
-    # 归一化（除以平方和的根号）
-    H_normalized = H / torch.sqrt(row_norms + eps)  
-    return H_normalized
+ROOT = Path(__file__).resolve().parent
 
-def train(model: MyModel, graph, optimizer):
 
+def set_seed(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def train(model, optimizer, use_diffusion):
     model.train()
-    optimizer.zero_grad()
-    h1, h2, h3, h_fuse, weights = model()
-    # print(h1.shape, h2.shape, h3.shape, h_fuse.shape)
-    loss = model.loss(h_fuse, weights)
-
+    optimizer.zero_grad(set_to_none=True)
+    loss, info = model.loss(model(use_diffusion))
+    if not torch.isfinite(loss):
+        raise FloatingPointError('Non-finite loss; try a smaller learning rate')
     loss.backward()
     optimizer.step()
+    model.project_nonnegative()
+    return info
 
-    # y_pred = np.argmax(h1.detach().cpu().numpy(), axis=0)
-    
-    h_fuse = row_square_normalize(h_fuse, eps=1e-6)
-    y_pred = np.argmax(h_fuse.detach().cpu().numpy(), axis=0)
-    y_true = graph.L.detach().cpu().numpy()
-    scores = clusterscores(y_pred, y_true)
 
-    return loss.item(), scores, weights
+@torch.no_grad()
+def evaluate(model, graph, use_diffusion):
+    model.eval()
+    pred = model.predict(use_diffusion).cpu().numpy()
+    target = graph.L.detach().cpu().numpy().reshape(-1).astype(np.int64)
+    scores = clusterscores(pred, target.copy())
+    tn, fp, fn, tp = pair_confusion_matrix(target, pred).ravel()
+    den = 2*tp + fp + fn
+    scores['Pair_F1'] = 2*tp / den if den else 0.0
+    return {k: float(v) for k, v in scores.items()}
+
+
+def run_experiment(graph, config, seed):
+    set_seed(seed)
+    model = CADDNMF(graph.A, config).to(graph.A.device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=config['learning_rate'],
+                                 weight_decay=config['weight_decay'])
+    history = []
+    for epoch in range(config['epochs']):
+        active = epoch >= config['warmup_epochs'] and config['mode'] != 'none'
+        info = train(model, optimizer, active)
+        history.append({'epoch': epoch+1, 'diffusion': active, **info})
+        if (epoch+1) % config['print_interval'] == 0 or epoch+1 == config['epochs']:
+            print(f"seed={seed} epoch={epoch+1:04d} loss={info['total']:.6f} rec={info['rec']:.6f} diffusion={active}")
+    active = config['epochs'] > config['warmup_epochs'] and config['mode'] != 'none'
+    return evaluate(model, graph, active), history
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--data', default='karate')
+    parser.add_argument('--mode', choices=['none','vanilla','community','all'], default=None)
+    parser.add_argument('--device', default='auto')
+    parser.add_argument('--joint', action='store_true', help='Differentiate through edge weights')
+    parser.add_argument('--hidden_layers', nargs='*', type=int)
+    for k, v in DEFAULT_CONFIG.items():
+        if k not in ('data','mode','detach'):
+            parser.add_argument('--'+k, type=type(v), default=None)
+    args = parser.parse_args()
+    config = get_config(args.data)
+    for k in DEFAULT_CONFIG:
+        if k != 'detach' and getattr(args, k, None) is not None:
+            config[k] = getattr(args, k)
+    config['detach'] = not args.joint
+    if args.hidden_layers is not None:
+        config['hidden_layers'] = args.hidden_layers
+    if min(config['times'], config['epochs'], config['pre_iterations'], config['print_interval']) < 1 or config['warmup_epochs'] < 0:
+        parser.error('Invalid iteration counts')
+    if config['mode'] != 'none' and config['warmup_epochs'] >= config['epochs']:
+        parser.error('warmup_epochs must be smaller than epochs for diffusion experiments')
+    device = torch.device(('cuda' if torch.cuda.is_available() else 'cpu') if args.device == 'auto' else args.device)
+    graph = Dataset({'graph_file': str(ROOT/'Database'/args.data/'edge.txt'),
+                     'label_file': str(ROOT/'Database'/args.data/'group.txt'), 'device': device})
+    config['layers'] = sorted(set(r for r in config['hidden_layers'] if graph.num_classes < r < graph.num_nodes), reverse=True) + [graph.num_classes]
+    config['device'] = str(device)
+    modes = ['none','vanilla','community'] if config['mode'] == 'all' else [config['mode']]
+    stamp = datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+    for mode in modes:
+        cfg = {**config, 'mode': mode}
+        print(f"\nDataset={args.data} mode={mode} layers={cfg['layers']} device={device}")
+        results, histories = [], []
+        for run in range(cfg['times']):
+            scores, history = run_experiment(graph, cfg, cfg['seed']+run)
+            results.append(scores)
+            histories.extend({'run': run+1, **row} for row in history)
+            print(f'Run {run+1}: {scores}')
+        summary = {k: {'mean': float(np.mean([r[k] for r in results])),
+                       'std': float(np.std([r[k] for r in results]))} for k in results[0]}
+        for k, v in summary.items():
+            print(f"{k:10s}: {v['mean']:.4f} ± {v['std']:.4f}")
+        out = ROOT/'Log'/'CADDNMF'/args.data/mode/stamp
+        out.mkdir(parents=True, exist_ok=True)
+        (out/'config.json').write_text(json.dumps(cfg, indent=2), encoding='utf-8')
+        (out/'results.json').write_text(json.dumps({'runs': results, 'summary': summary}, indent=2), encoding='utf-8')
+        with (out/'loss.csv').open('w', newline='', encoding='utf-8') as f:
+            writer = csv.DictWriter(f, fieldnames=list(histories[0]))
+            writer.writeheader()
+            writer.writerows(histories)
+        print('Saved:', out)
 
 
 if __name__ == '__main__':
-
-    need_pretrain = 0
-    #data = 'washington'# 800 700//1000 700//1200 900//
-    #data = 'wisconsin'#1000 600//1500 300
-    #data = 'karate'
-    #data = 'texas'#400 400//(400 1200 1)(400 400 0.001)
-    data = 'cora'#800 1200//900 1000
-    #data = 'cornell'#800 600//1100 900//1100 700(0.02)
-    #data = 'football'#400 200
-    #data = 'citeseer'#2000 1200(0.001)[512 64 6]//1600 700(0.001)[512 64 6]
-    #data = 'gene'#1200 700
-    #data = 'polbooks'#400 1300
-    # data = 'terroristrel'
-
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    dataset_config = {
-        'graph_file': osp.join('./Database', data, 'edge.txt').replace('\\', '/'),
-        'label_file': osp.join('./Database', data, 'group.txt').replace('\\', '/'),
-        'device': device
-    }
-    graph = Dataset(dataset_config)
-
-    model_config = {
-        'A': graph.A,
-        'device': device,
-        'num_nodes': graph.num_nodes,
-        'pretrain_params_path': osp.join('./Log', data, 'pretrain_params.pkl').replace('\\', '/'),
-        'aloss': 1,
-        'neg': 400,
-        'tau': 1,
-        'classes': graph.num_classes,
-        'learning_rate': 0.01,
-        'weight_decay': 1e-5,
-        'epochs': 400,
-        'times': 1,
-        'is_init': True,
-        'qloss': 10
-    }
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--data', type=str, default=data)
-    parser.add_argument('--param', type=str, default='local:'+data+'.json')
-
-    param_keys = model_config.keys()
-    for key in param_keys:
-        parser.add_argument(f'--{key}', type=type(model_config[key]), nargs='?')
-    args = parser.parse_args()
-
-    gp = Getparam(default=model_config)
-    param = gp(source=args.param, preprocess='nni')
-
-    for key in param_keys:
-        if getattr(args, key) is not None:
-            param[key] = getattr(args, key)
-
-    pretrain_config = { 
-        'pretrain_params_path': osp.join('./Log', data, 'pretrain_params.pkl').replace('\\', '/'),
-        'A': graph.A,
-        'device': device,
-        'num_nodes': graph.num_nodes,
-        'drop_rate': 0.1,
-        'beta': 0.1,
-        'layers': param['netshape'],
-        'pre_iterations': 100,
-        'seed': 42
-    }
-
-    logging.basicConfig(
-        filename = 'run.log',
-        level = logging.INFO,
-        format = '%(asctime)s - %(levelname)s - %(message)s',
-        datefmt='%Y-%m-%d',
-        filemode='a'
-    )
-    if need_pretrain:
-        pretrainer = PreTrainer(pretrain_config)
-        pretrainer.pretrain('origin')
-        pretrainer.pretrain('drop')
-        pretrainer.pretrain('global')
-
-    M = []
-    N = []
-    P = []
-    F1 = []
-    A = []
-    finalloss = []
-
-    learning_rate = param['learning_rate']
-    weight_decay = param['weight_decay']
-
-    for param['contra1'] in param['list']:
-        for i in range(param['times']):
-
-            # encoder = Encoder(param['num_nodes'], param['outdim'], 
-            #                   param['activation'], 2)
-            atten = Attention(param['classes'])
-            model = MyModel(atten, param).to(device)
-            optimizer = torch.optim.Adam(
-                model.parameters(), 
-                lr=learning_rate, 
-                weight_decay=weight_decay
-                )   
-
-            for epoch in range(param['epochs']):
-                loss, scores, weights = train(model, graph, optimizer)
-                finalloss.append(loss)
-            
-            M.append(scores['ACC'])
-            N.append(scores['NMI'])
-            P.append(scores['PUR'])
-            F1.append(scores['F_score'])
-            A.append(scores['ARI'])
-
-    print("ACC:     ", np.round(M,4))
-    print("PUR:     ", np.round(P,4))
-    print("NMI:     ", np.round(N,4))
-    print("F-score: ", np.round(F1,4))
-    print("maxPUR:",max(P))
-
-    # logging.info(f" dataset = {data} contra1 = {param['contra1']} epochs = {param['epochs']} layers = {param['netshape']}")
-    # logging.info(f"ACC : {np.mean(M)} +- {np.var(M)}")
-    # logging.info(f"PUR : {np.mean(P)} +- {np.var(P)}")
-    # logging.info(f"F-score: {np.mean(F1)} +- {np.var(F1)}")
-    # logging.info(f"weights: {np.round(torch.mean(weights, dim=0).tolist(), 4)} \n")
-
-    # print("F-score : %f±%f" %(np.mean(F1) , np.var(F1)))
-    # print("acc : %f±%f" %(np.mean(M) , np.var(M)))
-    # print("NMI : %f±%f" %(np.mean(N) , np.var(N)))
-    # print("PUR : %f±%f" %(np.mean(P) , np.var(P)))    
-    #plt.plot(range(1,len(finalloss)+1), finalloss)
-    #plt.show()
+    main()

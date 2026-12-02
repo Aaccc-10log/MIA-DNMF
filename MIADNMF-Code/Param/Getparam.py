@@ -7,7 +7,7 @@ import yaml
 import nni
 
 class Getparam:
-    def __init__(self, local_dir: str = 'param', default: Optional[dict] = None):
+    def __init__(self, local_dir: str = 'Param', default: Optional[dict] = None):
         if default is None:
             default = dict()
 
