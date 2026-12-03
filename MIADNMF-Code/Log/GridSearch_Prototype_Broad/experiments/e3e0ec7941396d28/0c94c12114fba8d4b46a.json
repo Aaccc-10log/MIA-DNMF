@@ -1,0 +1,82 @@
+{
+  "experiment_id": "0c94c12114fba8d4b46a",
+  "dataset": "football",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "football",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      12
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8521739130434782,
+      "NMI": 0.8659192839514634,
+      "ARI": 0.7716089844400397,
+      "AMI": 0.8231972547915677,
+      "PUR": 0.8695652173913043,
+      "F_score": 0.9803921568627451,
+      "Pair_F1": 0.7911111111111111
+    },
+    {
+      "ACC": 0.8521739130434782,
+      "NMI": 0.8717527480091929,
+      "ARI": 0.7771317829457365,
+      "AMI": 0.8331272897504649,
+      "PUR": 0.8695652173913043,
+      "F_score": 0.9804347826086957,
+      "Pair_F1": 0.7965217391304348
+    },
+    {
+      "ACC": 0.8173913043478261,
+      "NMI": 0.8608981935112472,
+      "ARI": 0.7599119331169192,
+      "AMI": 0.8163674284533605,
+      "PUR": 0.8695652173913043,
+      "F_score": 0.9797584339858393,
+      "Pair_F1": 0.7800904977375566
+    }
+  ],
+  "runtime": 7.327,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/football/community/20261203_161022_993461",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/football_0c94c12114fba8d4b46a.txt",
+  "stage": "broad"
+}

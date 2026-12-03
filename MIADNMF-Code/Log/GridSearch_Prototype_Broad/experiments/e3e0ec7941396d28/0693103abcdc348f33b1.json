@@ -1,0 +1,82 @@
+{
+  "experiment_id": "0693103abcdc348f33b1",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.95,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.7,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5593834995466909,
+      "NMI": 0.012498412916222286,
+      "ARI": 0.013118001635466609,
+      "AMI": 0.011846200938376362,
+      "PUR": 0.5593834995466909,
+      "F_score": 0.5016966727930791,
+      "Pair_F1": 0.5114185159839671
+    },
+    {
+      "ACC": 0.5720761559383499,
+      "NMI": 0.018735772972869956,
+      "ARI": 0.019736955494041745,
+      "AMI": 0.018086374849569598,
+      "PUR": 0.5720761559383499,
+      "F_score": 0.5036960506582236,
+      "Pair_F1": 0.5160398176163379
+    },
+    {
+      "ACC": 0.5485040797824116,
+      "NMI": 0.006701850529588699,
+      "ARI": 0.008519945703455246,
+      "AMI": 0.006047935734976329,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.5015600546598155,
+      "Pair_F1": 0.5069226237234878
+    }
+  ],
+  "runtime": 7.952,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_163458_773004",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_0693103abcdc348f33b1.txt",
+  "stage": "refine"
+}

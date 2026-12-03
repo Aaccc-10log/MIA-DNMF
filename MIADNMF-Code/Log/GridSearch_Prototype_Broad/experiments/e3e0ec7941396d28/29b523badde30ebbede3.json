@@ -1,0 +1,82 @@
+{
+  "experiment_id": "29b523badde30ebbede3",
+  "dataset": "cora",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "cora",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      7
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.4519940915805022,
+      "NMI": 0.27689519849435457,
+      "ARI": 0.2116884576250319,
+      "AMI": 0.2753871064174364,
+      "PUR": 0.4549483013293944,
+      "F_score": 0.8267856252143009,
+      "Pair_F1": 0.3780224625092529
+    },
+    {
+      "ACC": 0.4741506646971935,
+      "NMI": 0.30610863635384616,
+      "ARI": 0.23328701071279104,
+      "AMI": 0.30423874012556384,
+      "PUR": 0.49002954209748895,
+      "F_score": 0.8374133882126729,
+      "Pair_F1": 0.3912912924573113
+    },
+    {
+      "ACC": 0.4638109305760709,
+      "NMI": 0.2847964782128791,
+      "ARI": 0.21650509691856473,
+      "AMI": 0.2833030402871102,
+      "PUR": 0.4638109305760709,
+      "F_score": 0.8269409942091466,
+      "Pair_F1": 0.38237484706664
+    }
+  ],
+  "runtime": 8.223,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/cora/community/20261203_154642_489078",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/cora_29b523badde30ebbede3.txt",
+  "stage": "refine"
+}

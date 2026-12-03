@@ -1,0 +1,82 @@
+{
+  "experiment_id": "b31d6543089bc2633f24",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.9,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.556663644605621,
+      "NMI": 0.011596952982392566,
+      "ARI": 0.01184205250085277,
+      "AMI": 0.010943890447271506,
+      "PUR": 0.556663644605621,
+      "F_score": 0.50078976858949,
+      "Pair_F1": 0.5110509653716876
+    },
+    {
+      "ACC": 0.5621033544877606,
+      "NMI": 0.01529848242267185,
+      "ARI": 0.01427055295456629,
+      "AMI": 0.01464451968660192,
+      "PUR": 0.5621033544877606,
+      "F_score": 0.498570022035726,
+      "Pair_F1": 0.515667303903968
+    },
+    {
+      "ACC": 0.5421577515865821,
+      "NMI": 0.005061203592456158,
+      "ARI": 0.006216925818964496,
+      "AMI": 0.004406219703335118,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.5004135786130227,
+      "Pair_F1": 0.5057657120973575
+    }
+  ],
+  "runtime": 7.953,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_163410_248992",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_b31d6543089bc2633f24.txt",
+  "stage": "refine"
+}

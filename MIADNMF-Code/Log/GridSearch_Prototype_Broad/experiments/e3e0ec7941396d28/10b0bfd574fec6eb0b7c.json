@@ -1,0 +1,82 @@
+{
+  "experiment_id": "10b0bfd574fec6eb0b7c",
+  "dataset": "texas",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.5,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "texas",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.3,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5401069518716578,
+      "NMI": 0.16013484575201645,
+      "ARI": 0.29951898947115696,
+      "AMI": 0.1312930832372169,
+      "PUR": 0.6096256684491979,
+      "F_score": 0.7589707684228951,
+      "Pair_F1": 0.5383067896060352
+    },
+    {
+      "ACC": 0.6042780748663101,
+      "NMI": 0.23722440473027787,
+      "ARI": 0.3466058044528106,
+      "AMI": 0.20957900492955087,
+      "PUR": 0.6898395721925134,
+      "F_score": 0.7505346350534635,
+      "Pair_F1": 0.5956901748040988
+    },
+    {
+      "ACC": 0.6203208556149733,
+      "NMI": 0.2460291587817443,
+      "ARI": 0.3517072420293924,
+      "AMI": 0.21837635616293147,
+      "PUR": 0.6898395721925134,
+      "F_score": 0.7456169368177308,
+      "Pair_F1": 0.604801409588136
+    }
+  ],
+  "runtime": 7.788,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/texas/community/20261203_173951_707966",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/texas_10b0bfd574fec6eb0b7c.txt",
+  "stage": "refine"
+}

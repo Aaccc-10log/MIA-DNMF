@@ -1,0 +1,82 @@
+{
+  "experiment_id": "f16155f2eb014ef88e55",
+  "dataset": "citeseer",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.1,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.1,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.001,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "citeseer",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.3,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.001,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      6
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.348731884057971,
+      "NMI": 0.14542208406470575,
+      "ARI": 0.094888051328424,
+      "AMI": 0.14413186731932065,
+      "PUR": 0.3686594202898551,
+      "F_score": 0.7772658564721096,
+      "Pair_F1": 0.2983359005703429
+    },
+    {
+      "ACC": 0.3538647342995169,
+      "NMI": 0.14238388171297617,
+      "ARI": 0.08585759135419616,
+      "AMI": 0.14068446968276802,
+      "PUR": 0.3698671497584541,
+      "F_score": 0.7826371662226002,
+      "Pair_F1": 0.2876326711946463
+    },
+    {
+      "ACC": 0.3632246376811594,
+      "NMI": 0.13282164589639636,
+      "ARI": 0.10189798789569973,
+      "AMI": 0.13151954496737245,
+      "PUR": 0.3771135265700483,
+      "F_score": 0.7825833097925677,
+      "Pair_F1": 0.3020544027028583
+    }
+  ],
+  "runtime": 8.684,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/citeseer/community/20261203_152247_794554",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/citeseer_f16155f2eb014ef88e55.txt",
+  "stage": "broad"
+}

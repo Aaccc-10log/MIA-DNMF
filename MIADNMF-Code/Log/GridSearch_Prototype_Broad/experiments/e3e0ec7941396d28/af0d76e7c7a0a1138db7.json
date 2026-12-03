@@ -1,0 +1,82 @@
+{
+  "experiment_id": "af0d76e7c7a0a1138db7",
+  "dataset": "BZR",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.9,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "BZR",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.3,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      10
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.21113336556392015,
+      "NMI": 0.0018995636123502009,
+      "ARI": 0.0006157514837838561,
+      "AMI": 0.00024768403493403204,
+      "PUR": 0.4662614821465571,
+      "F_score": 0.7180036885214359,
+      "Pair_F1": 0.21746420275348363
+    },
+    {
+      "ACC": 0.16541197596519097,
+      "NMI": 0.001498071651451068,
+      "ARI": -0.0001702988056848573,
+      "AMI": -0.00010758209694196718,
+      "PUR": 0.4662614821465571,
+      "F_score": 0.7294584821321233,
+      "Pair_F1": 0.18074314972708824
+    },
+    {
+      "ACC": 0.1593342081635472,
+      "NMI": 0.001190981374390654,
+      "ARI": 1.3881298846404159e-05,
+      "AMI": -0.00041448852944614905,
+      "PUR": 0.4662614821465571,
+      "F_score": 0.7300227837728154,
+      "Pair_F1": 0.17915099110223393
+    }
+  ],
+  "runtime": 9.43,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/BZR/community/20261203_150847_982224",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/BZR_af0d76e7c7a0a1138db7.txt",
+  "stage": "refine"
+}

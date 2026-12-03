@@ -1,0 +1,82 @@
+{
+  "experiment_id": "b5aa91523ae2701c1dae",
+  "dataset": "terroristrel",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "terroristrel",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5720771850170261,
+      "NMI": 0.15145215997510908,
+      "ARI": -0.0015139607568777776,
+      "AMI": 0.15062886889134244,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.38779771110423755,
+      "Pair_F1": 0.5913033004095398
+    },
+    {
+      "ACC": 0.5402951191827469,
+      "NMI": 0.02485974737400239,
+      "ARI": 0.0024772795248592626,
+      "AMI": 0.023935506742528784,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.39926707966146063,
+      "Pair_F1": 0.5757220955516625
+    },
+    {
+      "ACC": 0.6299659477866061,
+      "NMI": 0.18229909731192376,
+      "ARI": 0.061299470843389846,
+      "AMI": 0.1815214895258357,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.4334926012436674,
+      "Pair_F1": 0.6031383937776101
+    }
+  ],
+  "runtime": 8.709,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/terroristrel/community/20261203_171351_986805",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/terroristrel_b5aa91523ae2701c1dae.txt",
+  "stage": "broad"
+}

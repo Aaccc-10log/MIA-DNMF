@@ -1,0 +1,82 @@
+{
+  "experiment_id": "557dcef73e78b2f7e054",
+  "dataset": "cora",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.5,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "cora",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.7,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      7
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.26772525849335305,
+      "NMI": 0.12023979459182636,
+      "ARI": 0.027518817710580845,
+      "AMI": 0.11679118120777617,
+      "PUR": 0.3345642540620384,
+      "F_score": 0.790111758099298,
+      "Pair_F1": 0.23032969271760134
+    },
+    {
+      "ACC": 0.25775480059084194,
+      "NMI": 0.09015944231428208,
+      "ARI": 0.012594147220553128,
+      "AMI": 0.08642885937580236,
+      "PUR": 0.3430576070901034,
+      "F_score": 0.7544618255570196,
+      "Pair_F1": 0.23616616915813482
+    },
+    {
+      "ACC": 0.25590841949778437,
+      "NMI": 0.1252722916543566,
+      "ARI": 0.01000726130335204,
+      "AMI": 0.1214342759648152,
+      "PUR": 0.37961595273264404,
+      "F_score": 0.6829959052909873,
+      "Pair_F1": 0.25874261856630665
+    }
+  ],
+  "runtime": 8.988,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/cora/community/20261203_154450_751606",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/cora_557dcef73e78b2f7e054.txt",
+  "stage": "broad"
+}

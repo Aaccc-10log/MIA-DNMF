@@ -1,0 +1,82 @@
+{
+  "experiment_id": "5a509588b52f13b130b0",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.7428571428571429,
+      "NMI": 0.5247898327189315,
+      "ARI": 0.5245152708509266,
+      "AMI": 0.5149535912934856,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8147036759189797,
+      "Pair_F1": 0.7097532314923619
+    },
+    {
+      "ACC": 0.7523809523809524,
+      "NMI": 0.37958921424778425,
+      "ARI": 0.4861613990187255,
+      "AMI": 0.3669536360776827,
+      "PUR": 0.7714285714285715,
+      "F_score": 0.8050722500737245,
+      "Pair_F1": 0.680521991300145
+    },
+    {
+      "ACC": 0.7238095238095238,
+      "NMI": 0.38659115573908476,
+      "ARI": 0.46447193460858294,
+      "AMI": 0.37379927841065447,
+      "PUR": 0.8,
+      "F_score": 0.7895610197616534,
+      "Pair_F1": 0.6749009554882311
+    }
+  ],
+  "runtime": 7.498,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_170123_890989",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_5a509588b52f13b130b0.txt",
+  "stage": "broad"
+}

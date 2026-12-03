@@ -1,0 +1,82 @@
+{
+  "experiment_id": "9f0ef2091faf58a8ceb2",
+  "dataset": "karate",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "karate",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      16,
+      8
+    ],
+    "layers": [
+      16,
+      8,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.7647058823529411,
+      "NMI": 0.3732800259193618,
+      "ARI": 0.2613187481008812,
+      "AMI": 0.357799996959246,
+      "PUR": 0.7647058823529411,
+      "F_score": 0.6060606060606061,
+      "Pair_F1": 0.6498316498316499
+    },
+    {
+      "ACC": 0.9411764705882353,
+      "NMI": 0.7329020521438062,
+      "ARI": 0.7716727716727717,
+      "AMI": 0.726817782293988,
+      "PUR": 0.9411764705882353,
+      "F_score": 0.8888888888888888,
+      "Pair_F1": 0.8827838827838828
+    },
+    {
+      "ACC": 0.7647058823529411,
+      "NMI": 0.3732800259193618,
+      "ARI": 0.2613187481008812,
+      "AMI": 0.357799996959246,
+      "PUR": 0.7647058823529411,
+      "F_score": 0.6060606060606061,
+      "Pair_F1": 0.6498316498316499
+    }
+  ],
+  "runtime": 8.438,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/karate/community/20261203_164727_296129",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/karate_9f0ef2091faf58a8ceb2.txt",
+  "stage": "broad"
+}

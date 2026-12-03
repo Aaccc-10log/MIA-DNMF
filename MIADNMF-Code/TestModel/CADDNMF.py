@@ -3,7 +3,7 @@ from torch import nn
 from .Initialization import deep_nmf_pretrain
 from .Diffusion import CommunityDiffusion, membership
 from .Loss import (reconstruction_loss, diffusion_consistency_loss,
-                   modularity_loss, graph_regularization_loss)
+                   modularity_loss, graph_regularization_loss, prototype_contrastive_loss)
 
 
 class CADDNMF(nn.Module):
@@ -37,7 +37,7 @@ class CADDNMF(nn.Module):
         H = self.H * scale[:, None]
         mode = self.config['mode'] if use_diffusion else 'none'
         H_diff = self.diffusion(H, mode, self.config['detach'])
-        return {'U': U, 'H': H, 'H_diff': H_diff,
+        return {'U': U, 'H': H, 'H_diff': H_diff, 'scale': scale,
                 'use_diffusion': mode != 'none' and self.diffusion.steps > 0}
 
     def loss(self, outputs):
@@ -49,9 +49,21 @@ class CADDNMF(nn.Module):
         diff = diffusion_consistency_loss(H, HD, self.eps) if ld and outputs['use_diffusion'] else zero
         mod = modularity_loss(HD, e, w, self.diffusion.degree, self.eps) if lm else zero
         reg = graph_regularization_loss(HD, e, w, self.eps) if lr else zero
-        total = rec + ld*diff + lm*mod + lr*reg
+        lp = self.config.get('lambda_proto', 0.)
+        proto = zero
+        if lp and outputs['use_diffusion']:
+            # Use the last intermediate DNMF representation, not a new encoder.
+            # Undo the community-wise scale transfer before applying the last basis.
+            if len(self.U_list) > 1:
+                basis = self.U_list[-1] / outputs['scale'][None, :]
+                Z, ZD = basis @ H, basis @ HD
+            else:
+                Z, ZD = H, HD
+            proto = prototype_contrastive_loss(Z, ZD, H,
+                       self.config.get('proto_temperature', 0.2), self.eps)
+        total = rec + ld*diff + lm*mod + lr*reg + lp*proto
         return total, {k: v.detach().item() for k, v in
-                       zip(('total','rec','diff','mod','reg'), (total,rec,diff,mod,reg))}
+                       zip(('total','rec','diff','mod','reg','proto'), (total,rec,diff,mod,reg,proto))}
 
     @torch.no_grad()
     def project_nonnegative(self):

@@ -1,0 +1,82 @@
+{
+  "experiment_id": "2752ccbceb1e30e12aeb",
+  "dataset": "texas",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.5,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "texas",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5347593582887701,
+      "NMI": 0.08135136785694368,
+      "ARI": 0.17800308891943573,
+      "AMI": 0.04562008548176118,
+      "PUR": 0.5882352941176471,
+      "F_score": 0.6433453960595095,
+      "Pair_F1": 0.5233104930807471
+    },
+    {
+      "ACC": 0.5614973262032086,
+      "NMI": 0.10918817989648238,
+      "ARI": 0.19703549977555762,
+      "AMI": 0.07368129143136837,
+      "PUR": 0.6042780748663101,
+      "F_score": 0.6299796376546755,
+      "Pair_F1": 0.5465480836905752
+    },
+    {
+      "ACC": 0.6096256684491979,
+      "NMI": 0.1641543210589992,
+      "ARI": 0.23671959000061357,
+      "AMI": 0.12935196278272865,
+      "PUR": 0.6417112299465241,
+      "F_score": 0.6267361111111112,
+      "Pair_F1": 0.5792048929663609
+    }
+  ],
+  "runtime": 8.667,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/texas/community/20261203_174142_918501",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/texas_2752ccbceb1e30e12aeb.txt",
+  "stage": "refine"
+}

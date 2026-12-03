@@ -1,0 +1,82 @@
+{
+  "experiment_id": "22e13b26fd5e62629df0",
+  "dataset": "citeseer",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "citeseer",
+    "seed": 42,
+    "times": 3,
+    "epochs": 800,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      6
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.3822463768115942,
+      "NMI": 0.15758248961179527,
+      "ARI": 0.11136153914908169,
+      "AMI": 0.15629892274389245,
+      "PUR": 0.3958333333333333,
+      "F_score": 0.7784943514064214,
+      "Pair_F1": 0.31241139370313314
+    },
+    {
+      "ACC": 0.36231884057971014,
+      "NMI": 0.15170418797254467,
+      "ARI": 0.09250293352621575,
+      "AMI": 0.15002925281541524,
+      "PUR": 0.37771739130434784,
+      "F_score": 0.7863129748284676,
+      "Pair_F1": 0.2917360763024684
+    },
+    {
+      "ACC": 0.38254830917874394,
+      "NMI": 0.1403245375203029,
+      "ARI": 0.11262096202200883,
+      "AMI": 0.13901891605307165,
+      "PUR": 0.38254830917874394,
+      "F_score": 0.7802579129877629,
+      "Pair_F1": 0.3127211845592946
+    }
+  ],
+  "runtime": 13.654,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/citeseer/community/20261203_152926_689973",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/citeseer_22e13b26fd5e62629df0.txt",
+  "stage": "long"
+}

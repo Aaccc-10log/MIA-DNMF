@@ -1,0 +1,82 @@
+{
+  "experiment_id": "e28fb82f3ab55be59f94",
+  "dataset": "cornell",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.5,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "cornell",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.7,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.38974358974358975,
+      "NMI": 0.11526199489456207,
+      "ARI": 0.10250712968940805,
+      "AMI": 0.08457316216699783,
+      "PUR": 0.4564102564102564,
+      "F_score": 0.7206579954093344,
+      "Pair_F1": 0.37536355859709153
+    },
+    {
+      "ACC": 0.38461538461538464,
+      "NMI": 0.08184913350006591,
+      "ARI": 0.06127883738989301,
+      "AMI": 0.04853404836004199,
+      "PUR": 0.4512820512820513,
+      "F_score": 0.6883004635813624,
+      "Pair_F1": 0.35892049127343245
+    },
+    {
+      "ACC": 0.39487179487179486,
+      "NMI": 0.16992514248071908,
+      "ARI": 0.08224863175786501,
+      "AMI": 0.13861379123394035,
+      "PUR": 0.48717948717948717,
+      "F_score": 0.6929413155716707,
+      "Pair_F1": 0.3745685156939873
+    }
+  ],
+  "runtime": 8.583,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/cornell/community/20261203_160102_778867",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/cornell_e28fb82f3ab55be59f94.txt",
+  "stage": "broad"
+}

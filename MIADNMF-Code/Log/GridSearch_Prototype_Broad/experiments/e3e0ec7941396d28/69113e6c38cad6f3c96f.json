@@ -1,0 +1,82 @@
+{
+  "experiment_id": "69113e6c38cad6f3c96f",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.5,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5657298277425205,
+      "NMI": 0.015553289431772343,
+      "ARI": 0.01625889324034476,
+      "AMI": 0.014902289285070952,
+      "PUR": 0.5657298277425205,
+      "F_score": 0.5024536405100376,
+      "Pair_F1": 0.5138052527303072
+    },
+    {
+      "ACC": 0.5720761559383499,
+      "NMI": 0.01898137354376516,
+      "ARI": 0.019716553142442205,
+      "AMI": 0.01833170688778085,
+      "PUR": 0.5720761559383499,
+      "F_score": 0.5032424210076858,
+      "Pair_F1": 0.5164703857755611
+    },
+    {
+      "ACC": 0.5802357207615594,
+      "NMI": 0.01649143897530514,
+      "ARI": 0.024750484049753982,
+      "AMI": 0.015841342017964003,
+      "PUR": 0.5802357207615594,
+      "F_score": 0.5070370986524705,
+      "Pair_F1": 0.5177130431668961
+    }
+  ],
+  "runtime": 7.633,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_163154_791409",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_69113e6c38cad6f3c96f.txt",
+  "stage": "broad"
+}

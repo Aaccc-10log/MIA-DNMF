@@ -1,0 +1,82 @@
+{
+  "experiment_id": "42b18401e95465bb8cd4",
+  "dataset": "citeseer",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "citeseer",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      6
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.3635265700483092,
+      "NMI": 0.11949960645473584,
+      "ARI": 0.10623436409489456,
+      "AMI": 0.11744764312484526,
+      "PUR": 0.37077294685990336,
+      "F_score": 0.815415390273754,
+      "Pair_F1": 0.28680663912635046
+    },
+    {
+      "ACC": 0.37077294685990336,
+      "NMI": 0.13983451207476036,
+      "ARI": 0.09089202548416496,
+      "AMI": 0.1378192030510361,
+      "PUR": 0.3910024154589372,
+      "F_score": 0.7946452807894359,
+      "Pair_F1": 0.28573563762884074
+    },
+    {
+      "ACC": 0.3873792270531401,
+      "NMI": 0.1265372566652085,
+      "ARI": 0.10623833911630448,
+      "AMI": 0.12453461613670133,
+      "PUR": 0.39371980676328505,
+      "F_score": 0.8140012533361825,
+      "Pair_F1": 0.2877984744845407
+    }
+  ],
+  "runtime": 8.536,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/citeseer/community/20261203_151801_054122",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/citeseer_42b18401e95465bb8cd4.txt",
+  "stage": "broad"
+}

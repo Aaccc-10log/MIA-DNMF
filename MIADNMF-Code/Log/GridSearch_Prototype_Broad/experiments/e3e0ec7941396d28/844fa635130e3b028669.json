@@ -1,0 +1,82 @@
+{
+  "experiment_id": "844fa635130e3b028669",
+  "dataset": "football",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "football",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      12
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8869565217391304,
+      "NMI": 0.8924799389644102,
+      "ARI": 0.8380167117083585,
+      "AMI": 0.8578192977828349,
+      "PUR": 0.9043478260869565,
+      "F_score": 0.9867043377098221,
+      "Pair_F1": 0.8513011152416357
+    },
+    {
+      "ACC": 0.8956521739130435,
+      "NMI": 0.9014100792985925,
+      "ARI": 0.8462806026004537,
+      "AMI": 0.8701888637859383,
+      "PUR": 0.9043478260869565,
+      "F_score": 0.9872765072765073,
+      "Pair_F1": 0.8589861751152074
+    },
+    {
+      "ACC": 0.8,
+      "NMI": 0.8472229376319789,
+      "ARI": 0.7550595482395259,
+      "AMI": 0.7977160206937975,
+      "PUR": 0.8695652173913043,
+      "F_score": 0.979707252162342,
+      "Pair_F1": 0.7753222836095764
+    }
+  ],
+  "runtime": 8.511,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/football/community/20261203_161927_656367",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/football_844fa635130e3b028669.txt",
+  "stage": "refine"
+}

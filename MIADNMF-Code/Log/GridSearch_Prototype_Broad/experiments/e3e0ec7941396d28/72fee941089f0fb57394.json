@@ -1,0 +1,82 @@
+{
+  "experiment_id": "72fee941089f0fb57394",
+  "dataset": "washington",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.9,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "washington",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5260869565217391,
+      "NMI": 0.17152603464902622,
+      "ARI": 0.2612112977888716,
+      "AMI": 0.1466399140605326,
+      "PUR": 0.6086956521739131,
+      "F_score": 0.7569310852099128,
+      "Pair_F1": 0.5039833737443713
+    },
+    {
+      "ACC": 0.508695652173913,
+      "NMI": 0.17314337817538653,
+      "ARI": 0.2864729403177288,
+      "AMI": 0.14790064454103705,
+      "PUR": 0.6304347826086957,
+      "F_score": 0.7582348215310456,
+      "Pair_F1": 0.527107419463464
+    },
+    {
+      "ACC": 0.5130434782608696,
+      "NMI": 0.15179588423686421,
+      "ARI": 0.24772726844054085,
+      "AMI": 0.12564852851090907,
+      "PUR": 0.6043478260869565,
+      "F_score": 0.7387769324583309,
+      "Pair_F1": 0.5065818341377797
+    }
+  ],
+  "runtime": 8.37,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/washington/community/20261203_174627_024775",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/washington_72fee941089f0fb57394.txt",
+  "stage": "broad"
+}

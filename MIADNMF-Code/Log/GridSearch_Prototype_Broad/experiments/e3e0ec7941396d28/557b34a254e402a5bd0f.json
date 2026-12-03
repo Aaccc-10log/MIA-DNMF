@@ -1,0 +1,82 @@
+{
+  "experiment_id": "557b34a254e402a5bd0f",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.6010879419764279,
+      "NMI": 0.03600967813709775,
+      "ARI": 0.039812422070086846,
+      "AMI": 0.03537083902912078,
+      "PUR": 0.6010879419764279,
+      "F_score": 0.512965547638287,
+      "Pair_F1": 0.5268387469304207
+    },
+    {
+      "ACC": 0.6092475067996374,
+      "NMI": 0.03853510581402227,
+      "ARI": 0.04682359466230795,
+      "AMI": 0.03790088046413945,
+      "PUR": 0.6092475067996374,
+      "F_score": 0.5195222295952223,
+      "Pair_F1": 0.5272904133466948
+    },
+    {
+      "ACC": 0.543970988213962,
+      "NMI": 0.006755514960561742,
+      "ARI": 0.006790730738612526,
+      "AMI": 0.0061005752674459495,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.4995987504891265,
+      "Pair_F1": 0.5071767990986136
+    }
+  ],
+  "runtime": 7.865,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_163450_603878",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_557b34a254e402a5bd0f.txt",
+  "stage": "refine"
+}

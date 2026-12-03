@@ -1,0 +1,82 @@
+{
+  "experiment_id": "961abedb995a88db88e2",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.9,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8,
+      "NMI": 0.5411755995299218,
+      "ARI": 0.5873412904092555,
+      "AMI": 0.531654672955481,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8399641040981155,
+      "Pair_F1": 0.7472838923004251
+    },
+    {
+      "ACC": 0.7238095238095238,
+      "NMI": 0.5576119174930391,
+      "ARI": 0.5592542674386508,
+      "AMI": 0.548623359721347,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8315305971255,
+      "Pair_F1": 0.727403500359626
+    },
+    {
+      "ACC": 0.8285714285714286,
+      "NMI": 0.5741850551377153,
+      "ARI": 0.6570012671707587,
+      "AMI": 0.5653875969604292,
+      "PUR": 0.8285714285714286,
+      "F_score": 0.8679863074862331,
+      "Pair_F1": 0.7888597952868365
+    }
+  ],
+  "runtime": 7.194,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_170559_008659",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_961abedb995a88db88e2.txt",
+  "stage": "refine"
+}

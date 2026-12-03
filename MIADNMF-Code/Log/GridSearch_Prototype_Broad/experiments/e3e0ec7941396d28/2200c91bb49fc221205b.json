@@ -1,0 +1,82 @@
+{
+  "experiment_id": "2200c91bb49fc221205b",
+  "dataset": "cornell",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.1,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "cornell",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.7,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.38974358974358975,
+      "NMI": 0.11301710904090428,
+      "ARI": 0.10072633223860838,
+      "AMI": 0.08408421024951811,
+      "PUR": 0.4461538461538462,
+      "F_score": 0.7406637463805776,
+      "Pair_F1": 0.35861182519280205
+    },
+    {
+      "ACC": 0.39487179487179486,
+      "NMI": 0.1253486778735293,
+      "ARI": 0.0717573098812744,
+      "AMI": 0.09393042606573544,
+      "PUR": 0.4666666666666667,
+      "F_score": 0.6991054064566317,
+      "Pair_F1": 0.36171617161716174
+    },
+    {
+      "ACC": 0.38461538461538464,
+      "NMI": 0.12774576561395987,
+      "ARI": 0.08307192493477562,
+      "AMI": 0.09835430756229012,
+      "PUR": 0.4666666666666667,
+      "F_score": 0.7320622364837133,
+      "Pair_F1": 0.34889835887206455
+    }
+  ],
+  "runtime": 7.868,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/cornell/community/20261203_155424_129589",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/cornell_2200c91bb49fc221205b.txt",
+  "stage": "broad"
+}

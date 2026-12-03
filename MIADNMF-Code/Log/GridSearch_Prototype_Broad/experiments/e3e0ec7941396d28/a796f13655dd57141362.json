@@ -1,0 +1,82 @@
+{
+  "experiment_id": "a796f13655dd57141362",
+  "dataset": "terroristrel",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.9,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "terroristrel",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.7,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5153234960272418,
+      "NMI": 0.0009933025073927077,
+      "ARI": -0.003254079332950098,
+      "AMI": 4.6260097426528434e-05,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.3957421607131725,
+      "Pair_F1": 0.5734322052545878
+    },
+    {
+      "ACC": 0.5232690124858116,
+      "NMI": 0.022133273058137736,
+      "ARI": -0.00538619478559449,
+      "AMI": 0.021202367264107184,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.39283899979303466,
+      "Pair_F1": 0.5757538574802908
+    },
+    {
+      "ACC": 0.626560726447219,
+      "NMI": 0.0032766749788163763,
+      "ARI": 0.021891024324099145,
+      "AMI": 0.0022821080835927717,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.39120640411923246,
+      "Pair_F1": 0.6192480900346351
+    }
+  ],
+  "runtime": 8.763,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/terroristrel/community/20261203_171146_638129",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/terroristrel_a796f13655dd57141362.txt",
+  "stage": "broad"
+}

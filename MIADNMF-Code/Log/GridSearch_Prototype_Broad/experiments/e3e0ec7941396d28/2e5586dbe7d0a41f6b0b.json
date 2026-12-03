@@ -1,0 +1,82 @@
+{
+  "experiment_id": "2e5586dbe7d0a41f6b0b",
+  "dataset": "washington",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "washington",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.4217391304347826,
+      "NMI": 0.06778780896566271,
+      "ARI": 0.09708417790646945,
+      "AMI": 0.03952470176246161,
+      "PUR": 0.5391304347826087,
+      "F_score": 0.6994395607521834,
+      "Pair_F1": 0.3969404646383926
+    },
+    {
+      "ACC": 0.5,
+      "NMI": 0.11089730516074434,
+      "ARI": 0.19830396957698668,
+      "AMI": 0.08266254995896279,
+      "PUR": 0.5739130434782609,
+      "F_score": 0.7062893269316792,
+      "Pair_F1": 0.48534253017714374
+    },
+    {
+      "ACC": 0.48695652173913045,
+      "NMI": 0.1050764071901303,
+      "ARI": 0.17843178109213925,
+      "AMI": 0.07684398258041346,
+      "PUR": 0.5739130434782609,
+      "F_score": 0.7056707263129958,
+      "Pair_F1": 0.4679353910123141
+    }
+  ],
+  "runtime": 7.798,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/washington/community/20261203_174848_653897",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/washington_2e5586dbe7d0a41f6b0b.txt",
+  "stage": "broad"
+}

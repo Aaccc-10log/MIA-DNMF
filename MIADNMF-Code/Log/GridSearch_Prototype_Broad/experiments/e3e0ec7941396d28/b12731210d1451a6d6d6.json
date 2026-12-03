@@ -1,0 +1,82 @@
+{
+  "experiment_id": "b12731210d1451a6d6d6",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8,
+      "NMI": 0.5318637118386444,
+      "ARI": 0.5781051539237125,
+      "AMI": 0.5207078238384371,
+      "PUR": 0.8380952380952381,
+      "F_score": 0.8185748598879103,
+      "Pair_F1": 0.7576470588235295
+    },
+    {
+      "ACC": 0.7333333333333333,
+      "NMI": 0.47699179970737254,
+      "ARI": 0.5500672751146919,
+      "AMI": 0.46636464295856156,
+      "PUR": 0.8380952380952381,
+      "F_score": 0.8287276488842914,
+      "Pair_F1": 0.7209246327955695
+    },
+    {
+      "ACC": 0.7904761904761904,
+      "NMI": 0.531638376080077,
+      "ARI": 0.578087410154296,
+      "AMI": 0.5206625174925009,
+      "PUR": 0.8380952380952381,
+      "F_score": 0.8210092034274833,
+      "Pair_F1": 0.7557384148982244
+    }
+  ],
+  "runtime": 7.331,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_165725_672966",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_b12731210d1451a6d6d6.txt",
+  "stage": "broad"
+}

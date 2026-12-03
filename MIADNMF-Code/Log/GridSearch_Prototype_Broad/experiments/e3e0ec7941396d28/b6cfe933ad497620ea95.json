@@ -1,0 +1,82 @@
+{
+  "experiment_id": "b6cfe933ad497620ea95",
+  "dataset": "cornell",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "cornell",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.4153846153846154,
+      "NMI": 0.11654571707968532,
+      "ARI": 0.0422505801371778,
+      "AMI": 0.08062835292828702,
+      "PUR": 0.48717948717948717,
+      "F_score": 0.5824742268041238,
+      "Pair_F1": 0.3869241811301057
+    },
+    {
+      "ACC": 0.4,
+      "NMI": 0.10824322786636136,
+      "ARI": 0.03204538526689004,
+      "AMI": 0.07227106236370333,
+      "PUR": 0.4717948717948718,
+      "F_score": 0.5909031213063083,
+      "Pair_F1": 0.37645959831854275
+    },
+    {
+      "ACC": 0.4564102564102564,
+      "NMI": 0.13571553846533735,
+      "ARI": 0.10538795381412727,
+      "AMI": 0.10308631056150762,
+      "PUR": 0.5076923076923077,
+      "F_score": 0.6606161532056619,
+      "Pair_F1": 0.409703113685735
+    }
+  ],
+  "runtime": 8.546,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/cornell/community/20261203_160136_170476",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/cornell_b6cfe933ad497620ea95.txt",
+  "stage": "broad"
+}

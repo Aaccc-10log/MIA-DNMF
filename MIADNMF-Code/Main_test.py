@@ -58,7 +58,7 @@ def run_experiment(graph, config, seed):
         info = train(model, optimizer, active)
         history.append({'epoch': epoch+1, 'diffusion': active, **info})
         if (epoch+1) % config['print_interval'] == 0 or epoch+1 == config['epochs']:
-            print(f"seed={seed} epoch={epoch+1:04d} loss={info['total']:.6f} rec={info['rec']:.6f} diffusion={active}")
+            print(f"seed={seed} epoch={epoch+1:04d} loss={info['total']:.6f} rec={info['rec']:.6f} proto={info['proto']:.6f} diffusion={active}")
     active = config['epochs'] > config['warmup_epochs'] and config['mode'] != 'none'
     return evaluate(model, graph, active), history, model.diffusion_diagnostics(active)
 
@@ -84,6 +84,8 @@ def main():
         config['diffusion_steps'] = 4
     if config['diffusion_type'] == 'adaptive' and config['mode'] != 'none' and config['diffusion_steps'] < 1:
         parser.error('adaptive diffusion requires diffusion_steps >= 1')
+    if not np.isfinite(config['lambda_proto']) or config['lambda_proto'] < 0 or not np.isfinite(config['proto_temperature']) or config['proto_temperature'] <= 0:
+        parser.error('Invalid prototype loss weight or temperature')
     if args.hidden_layers is not None:
         config['hidden_layers'] = args.hidden_layers
     if min(config['times'], config['epochs'], config['pre_iterations'], config['print_interval']) < 1 or config['warmup_epochs'] < 0:
@@ -113,7 +115,7 @@ def main():
                        'std': float(np.std([r[k] for r in results]))} for k in results[0]}
         for k, v in summary.items():
             print(f"{k:10s}: {v['mean']:.4f} ± {v['std']:.4f}")
-        out = ROOT/'Log'/('CADDNMF_Adaptive' if cfg['diffusion_type'] == 'adaptive' else 'CADDNMF')/args.data/mode/stamp
+        out = ROOT/'Log'/('CADDNMF_Prototype' if cfg['lambda_proto'] > 0 else ('CADDNMF_Adaptive' if cfg['diffusion_type'] == 'adaptive' else 'CADDNMF'))/args.data/mode/stamp
         out.mkdir(parents=True, exist_ok=True)
         (out/'config.json').write_text(json.dumps(cfg, indent=2), encoding='utf-8')
         (out/'results.json').write_text(json.dumps({'runs': results, 'summary': summary}, indent=2), encoding='utf-8')

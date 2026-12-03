@@ -1,0 +1,82 @@
+{
+  "experiment_id": "65c2c7b858f71595751e",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.5,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.1,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.3,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.6029011786038078,
+      "NMI": 0.03025111652955668,
+      "ARI": 0.04148449338427701,
+      "AMI": 0.029612513524229427,
+      "PUR": 0.6029011786038078,
+      "F_score": 0.5179372939478597,
+      "Pair_F1": 0.5235158435439807
+    },
+    {
+      "ACC": 0.57116953762466,
+      "NMI": 0.019905552309649487,
+      "ARI": 0.019069767764953973,
+      "AMI": 0.01925380521667473,
+      "PUR": 0.57116953762466,
+      "F_score": 0.5001425815650423,
+      "Pair_F1": 0.5188712146164726
+    },
+    {
+      "ACC": 0.5811423390752494,
+      "NMI": 0.01678664062783973,
+      "ARI": 0.025322992485621015,
+      "AMI": 0.01613645607816452,
+      "PUR": 0.5811423390752494,
+      "F_score": 0.5070379864833372,
+      "Pair_F1": 0.5182850060022838
+    }
+  ],
+  "runtime": 7.625,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_163020_846770",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_65c2c7b858f71595751e.txt",
+  "stage": "broad"
+}

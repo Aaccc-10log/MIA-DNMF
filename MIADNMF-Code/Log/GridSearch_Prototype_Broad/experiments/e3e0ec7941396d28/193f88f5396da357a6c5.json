@@ -1,0 +1,82 @@
+{
+  "experiment_id": "193f88f5396da357a6c5",
+  "dataset": "cora",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.01,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "cora",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      7
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.43611521418020677,
+      "NMI": 0.25852031574871015,
+      "ARI": 0.19015531591157628,
+      "AMI": 0.25697196509934683,
+      "PUR": 0.4460856720827179,
+      "F_score": 0.8211541269061807,
+      "Pair_F1": 0.36158320990609555
+    },
+    {
+      "ACC": 0.4527326440177253,
+      "NMI": 0.2809000649298618,
+      "ARI": 0.20948623936500826,
+      "AMI": 0.278963560307149,
+      "PUR": 0.4708271787296898,
+      "F_score": 0.8336884518093791,
+      "Pair_F1": 0.3715029477168966
+    },
+    {
+      "ACC": 0.44903988183161003,
+      "NMI": 0.2638491325878653,
+      "ARI": 0.1968906949370993,
+      "AMI": 0.2623145405970997,
+      "PUR": 0.44903988183161003,
+      "F_score": 0.8238064023486669,
+      "Pair_F1": 0.3661792521460789
+    }
+  ],
+  "runtime": 9.167,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/cora/community/20261203_154851_361431",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/cora_193f88f5396da357a6c5.txt",
+  "stage": "refine"
+}

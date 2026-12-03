@@ -1,0 +1,82 @@
+{
+  "experiment_id": "f214aedb4f3cac8a10e0",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.9,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.7,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5523809523809524,
+      "NMI": 0.20831804362777606,
+      "ARI": 0.12883572330782375,
+      "AMI": 0.1905178774054292,
+      "PUR": 0.6761904761904762,
+      "F_score": 0.6226870474658085,
+      "Pair_F1": 0.5015940488841658
+    },
+    {
+      "ACC": 0.6952380952380952,
+      "NMI": 0.2840811780637735,
+      "ARI": 0.3102465883255575,
+      "AMI": 0.2667663429542093,
+      "PUR": 0.7428571428571429,
+      "F_score": 0.6889366628080039,
+      "Pair_F1": 0.6139954853273137
+    },
+    {
+      "ACC": 0.6761904761904762,
+      "NMI": 0.3119160291176987,
+      "ARI": 0.3021235411973784,
+      "AMI": 0.29576313729510945,
+      "PUR": 0.7523809523809524,
+      "F_score": 0.6884545902447036,
+      "Pair_F1": 0.6073276754295177
+    }
+  ],
+  "runtime": 7.427,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_170344_323745",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_f214aedb4f3cac8a10e0.txt",
+  "stage": "broad"
+}

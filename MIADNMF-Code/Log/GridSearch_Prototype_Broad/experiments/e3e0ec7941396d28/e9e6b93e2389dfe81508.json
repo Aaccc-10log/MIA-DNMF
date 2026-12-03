@@ -1,0 +1,82 @@
+{
+  "experiment_id": "e9e6b93e2389dfe81508",
+  "dataset": "terroristrel",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "terroristrel",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5300794551645857,
+      "NMI": 0.06499238110051568,
+      "ARI": -0.05885779431448739,
+      "AMI": 0.06403829739003532,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.3313065493483855,
+      "Pair_F1": 0.6023095657325281
+    },
+    {
+      "ACC": 0.5085130533484676,
+      "NMI": 0.07429797410009713,
+      "ARI": -0.049637012101234446,
+      "AMI": 0.0733685638643416,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.34407249611144924,
+      "Pair_F1": 0.5954790007090128
+    },
+    {
+      "ACC": 0.5754824063564131,
+      "NMI": 0.11548637568656633,
+      "ARI": 0.007987101113921239,
+      "AMI": 0.1146363329914881,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.3972918851911891,
+      "Pair_F1": 0.5883864805609221
+    }
+  ],
+  "runtime": 8.964,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/terroristrel/community/20261203_172017_250617",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/terroristrel_e9e6b93e2389dfe81508.txt",
+  "stage": "broad"
+}

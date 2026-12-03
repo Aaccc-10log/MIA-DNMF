@@ -1,0 +1,82 @@
+{
+  "experiment_id": "38dc1f70716099ef7e94",
+  "dataset": "wisconsin",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.9,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "wisconsin",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.45660377358490567,
+      "NMI": 0.0964858873746663,
+      "ARI": 0.11274669193006744,
+      "AMI": 0.07310284999630623,
+      "PUR": 0.5471698113207547,
+      "F_score": 0.7063471723902273,
+      "Pair_F1": 0.4056881051175657
+    },
+    {
+      "ACC": 0.4,
+      "NMI": 0.04067149796063208,
+      "ARI": 0.03813280559032283,
+      "AMI": 0.01530136148243494,
+      "PUR": 0.4830188679245283,
+      "F_score": 0.6672774869109948,
+      "Pair_F1": 0.36766169154228856
+    },
+    {
+      "ACC": 0.4226415094339623,
+      "NMI": 0.07798818412808296,
+      "ARI": 0.06627623441769546,
+      "AMI": 0.0538920606508526,
+      "PUR": 0.5094339622641509,
+      "F_score": 0.6864233639433106,
+      "Pair_F1": 0.37850049017518433
+    }
+  ],
+  "runtime": 8.372,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/wisconsin/community/20261203_180254_001585",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/wisconsin_38dc1f70716099ef7e94.txt",
+  "stage": "broad"
+}

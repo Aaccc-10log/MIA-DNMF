@@ -1,0 +1,82 @@
+{
+  "experiment_id": "e621e6c6ed63c66fcf2d",
+  "dataset": "football",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.5,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.1,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "football",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.3,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      12
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8782608695652174,
+      "NMI": 0.8961264881328043,
+      "ARI": 0.8247531968462201,
+      "AMI": 0.8673652752884679,
+      "PUR": 0.8782608695652174,
+      "F_score": 0.9846153846153847,
+      "Pair_F1": 0.84
+    },
+    {
+      "ACC": 0.8782608695652174,
+      "NMI": 0.8804392569346136,
+      "ARI": 0.8136224280930846,
+      "AMI": 0.8473626837791364,
+      "PUR": 0.8782608695652174,
+      "F_score": 0.9836092992139154,
+      "Pair_F1": 0.8298611111111112
+    },
+    {
+      "ACC": 0.8695652173913043,
+      "NMI": 0.8903166312052426,
+      "ARI": 0.8069408992735126,
+      "AMI": 0.8599792855823513,
+      "PUR": 0.8695652173913043,
+      "F_score": 0.9829317269076305,
+      "Pair_F1": 0.8238341968911918
+    }
+  ],
+  "runtime": 7.398,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/football/community/20261203_161423_615373",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/football_e621e6c6ed63c66fcf2d.txt",
+  "stage": "broad"
+}

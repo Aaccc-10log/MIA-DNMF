@@ -1,0 +1,82 @@
+{
+  "experiment_id": "c6aa15ee6ffe3b5a37f3",
+  "dataset": "cornell",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.9,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "cornell",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.4,
+      "NMI": 0.06980333136494737,
+      "ARI": 0.04494307682703829,
+      "AMI": 0.03543783725738944,
+      "PUR": 0.441025641025641,
+      "F_score": 0.6549069132684239,
+      "Pair_F1": 0.3622675600391478
+    },
+    {
+      "ACC": 0.4,
+      "NMI": 0.09605929252958156,
+      "ARI": 0.02063854027493275,
+      "AMI": 0.05962120889462769,
+      "PUR": 0.47692307692307695,
+      "F_score": 0.5925089076214478,
+      "Pair_F1": 0.3670356371490281
+    },
+    {
+      "ACC": 0.4,
+      "NMI": 0.10658194991831328,
+      "ARI": 0.05842848103679871,
+      "AMI": 0.0735310011916088,
+      "PUR": 0.47692307692307695,
+      "F_score": 0.6586430582187589,
+      "Pair_F1": 0.3717996846610106
+    }
+  ],
+  "runtime": 7.951,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/cornell/community/20261203_155200_037375",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/cornell_c6aa15ee6ffe3b5a37f3.txt",
+  "stage": "broad"
+}

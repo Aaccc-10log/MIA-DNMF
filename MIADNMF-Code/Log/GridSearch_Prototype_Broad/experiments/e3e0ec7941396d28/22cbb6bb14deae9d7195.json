@@ -1,0 +1,82 @@
+{
+  "experiment_id": "22cbb6bb14deae9d7195",
+  "dataset": "football",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "football",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      12
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8,
+      "NMI": 0.784990111334376,
+      "ARI": 0.6602600515469659,
+      "AMI": 0.7190329983921235,
+      "PUR": 0.808695652173913,
+      "F_score": 0.970885125552682,
+      "Pair_F1": 0.6892252894033838
+    },
+    {
+      "ACC": 0.8173913043478261,
+      "NMI": 0.8052027293155755,
+      "ARI": 0.6970929770049322,
+      "AMI": 0.7489596205932749,
+      "PUR": 0.8260869565217391,
+      "F_score": 0.973596256684492,
+      "Pair_F1": 0.723292469352014
+    },
+    {
+      "ACC": 0.782608695652174,
+      "NMI": 0.7785961928321414,
+      "ARI": 0.6558510114970014,
+      "AMI": 0.7094230450938185,
+      "PUR": 0.808695652173913,
+      "F_score": 0.970187891440501,
+      "Pair_F1": 0.6854625550660793
+    }
+  ],
+  "runtime": 7.865,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/football/community/20261203_161135_071322",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/football_22cbb6bb14deae9d7195.txt",
+  "stage": "broad"
+}

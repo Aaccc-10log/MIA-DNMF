@@ -1,0 +1,82 @@
+{
+  "experiment_id": "baf4baa66b48bbfb28a9",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.6029011786038078,
+      "NMI": 0.03454643992587987,
+      "ARI": 0.04142355901506239,
+      "AMI": 0.033909385743732645,
+      "PUR": 0.6029011786038078,
+      "F_score": 0.5165980130845651,
+      "Pair_F1": 0.5248171181341807
+    },
+    {
+      "ACC": 0.6019945602901179,
+      "NMI": 0.032350139289140496,
+      "ARI": 0.040731808357719675,
+      "AMI": 0.03171273052222378,
+      "PUR": 0.6019945602901179,
+      "F_score": 0.5173667566269848,
+      "Pair_F1": 0.5233379555741609
+    },
+    {
+      "ACC": 0.514959202175884,
+      "NMI": 0.002068121338017518,
+      "ARI": -0.00044006540792512045,
+      "AMI": 0.0014019164002382304,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.48752542304280516,
+      "Pair_F1": 0.5118707231663829
+    }
+  ],
+  "runtime": 7.785,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_162923_860728",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_baf4baa66b48bbfb28a9.txt",
+  "stage": "broad"
+}

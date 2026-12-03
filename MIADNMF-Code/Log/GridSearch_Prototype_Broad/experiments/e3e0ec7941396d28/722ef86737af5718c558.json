@@ -1,0 +1,82 @@
+{
+  "experiment_id": "722ef86737af5718c558",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8,
+      "NMI": 0.5387014825080214,
+      "ARI": 0.5865493000526479,
+      "AMI": 0.5289869394663888,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8375320561170614,
+      "Pair_F1": 0.7490095548823118
+    },
+    {
+      "ACC": 0.7333333333333333,
+      "NMI": 0.5640941259926843,
+      "ARI": 0.5682074884373295,
+      "AMI": 0.5552654668036695,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8357459379615952,
+      "Pair_F1": 0.7320481927710843
+    },
+    {
+      "ACC": 0.8380952380952381,
+      "NMI": 0.556046569459018,
+      "ARI": 0.6628148421363858,
+      "AMI": 0.5467370083723885,
+      "PUR": 0.8380952380952381,
+      "F_score": 0.8685079555688983,
+      "Pair_F1": 0.7942696101456083
+    }
+  ],
+  "runtime": 7.803,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_165904_695493",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_722ef86737af5718c558.txt",
+  "stage": "broad"
+}

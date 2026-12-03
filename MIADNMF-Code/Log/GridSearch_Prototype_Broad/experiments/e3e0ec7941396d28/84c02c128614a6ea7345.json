@@ -1,0 +1,82 @@
+{
+  "experiment_id": "84c02c128614a6ea7345",
+  "dataset": "washington",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "washington",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.45217391304347826,
+      "NMI": 0.09526517350959379,
+      "ARI": 0.15376035072060737,
+      "AMI": 0.06793938338642003,
+      "PUR": 0.5478260869565217,
+      "F_score": 0.7178041627516301,
+      "Pair_F1": 0.43523847512678787
+    },
+    {
+      "ACC": 0.4260869565217391,
+      "NMI": 0.0865577346471035,
+      "ARI": 0.129039202015323,
+      "AMI": 0.06026723830454128,
+      "PUR": 0.5217391304347826,
+      "F_score": 0.7367361923150137,
+      "Pair_F1": 0.3910171730515192
+    },
+    {
+      "ACC": 0.4,
+      "NMI": 0.05583396871707533,
+      "ARI": 0.0816274989885526,
+      "AMI": 0.028058190332286858,
+      "PUR": 0.5,
+      "F_score": 0.7127109981490178,
+      "Pair_F1": 0.3687245796151278
+    }
+  ],
+  "runtime": 8.64,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/washington/community/20261203_175242_363948",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/washington_84c02c128614a6ea7345.txt",
+  "stage": "broad"
+}

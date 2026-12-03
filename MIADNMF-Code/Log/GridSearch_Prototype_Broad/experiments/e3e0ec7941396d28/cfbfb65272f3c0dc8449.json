@@ -1,0 +1,82 @@
+{
+  "experiment_id": "cfbfb65272f3c0dc8449",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.780952380952381,
+      "NMI": 0.4905917877616413,
+      "ARI": 0.4708567533439864,
+      "AMI": 0.4779205240026188,
+      "PUR": 0.8,
+      "F_score": 0.7539267015706806,
+      "Pair_F1": 0.7085417083416683
+    },
+    {
+      "ACC": 0.7333333333333333,
+      "NMI": 0.4187528697583532,
+      "ARI": 0.49468884583218004,
+      "AMI": 0.4067551462062025,
+      "PUR": 0.8095238095238095,
+      "F_score": 0.8058281296461492,
+      "Pair_F1": 0.6886027658559848
+    },
+    {
+      "ACC": 0.6476190476190476,
+      "NMI": 0.2531786728221495,
+      "ARI": 0.21259496084240168,
+      "AMI": 0.23497698795263178,
+      "PUR": 0.7047619047619048,
+      "F_score": 0.6256216772423255,
+      "Pair_F1": 0.5710355669090195
+    }
+  ],
+  "runtime": 7.566,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_170253_279064",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_cfbfb65272f3c0dc8449.txt",
+  "stage": "broad"
+}

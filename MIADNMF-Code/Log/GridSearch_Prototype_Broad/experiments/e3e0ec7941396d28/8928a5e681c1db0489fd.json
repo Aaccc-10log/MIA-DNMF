@@ -1,0 +1,82 @@
+{
+  "experiment_id": "8928a5e681c1db0489fd",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.7142857142857143,
+      "NMI": 0.5109115026373393,
+      "ARI": 0.5079435053583259,
+      "AMI": 0.5006340664529466,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8061054858697295,
+      "Pair_F1": 0.7018359284220311
+    },
+    {
+      "ACC": 0.780952380952381,
+      "NMI": 0.5964769924597969,
+      "ARI": 0.6358970336553987,
+      "AMI": 0.5877053780520805,
+      "PUR": 0.8666666666666667,
+      "F_score": 0.8522569711908797,
+      "Pair_F1": 0.783472567170919
+    },
+    {
+      "ACC": 0.8,
+      "NMI": 0.5888985808977383,
+      "ARI": 0.6468378756114606,
+      "AMI": 0.5798145006377445,
+      "PUR": 0.8571428571428571,
+      "F_score": 0.8554160855416085,
+      "Pair_F1": 0.791134989926125
+    }
+  ],
+  "runtime": 8.548,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_170533_022925",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_8928a5e681c1db0489fd.txt",
+  "stage": "broad"
+}

@@ -1,0 +1,82 @@
+{
+  "experiment_id": "c691da133306bb07f01f",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.7047619047619048,
+      "NMI": 0.5082567896192629,
+      "ARI": 0.4921315443941722,
+      "AMI": 0.49780576832739587,
+      "PUR": 0.8380952380952381,
+      "F_score": 0.7986648460021241,
+      "Pair_F1": 0.6934626934626935
+    },
+    {
+      "ACC": 0.7333333333333333,
+      "NMI": 0.5249388850443759,
+      "ARI": 0.5716587207737107,
+      "AMI": 0.5152864679795562,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.836272040302267,
+      "Pair_F1": 0.735075521457684
+    },
+    {
+      "ACC": 0.8,
+      "NMI": 0.5417041592701056,
+      "ARI": 0.6239487731130048,
+      "AMI": 0.5321623958602172,
+      "PUR": 0.8285714285714286,
+      "F_score": 0.8541947061462539,
+      "Pair_F1": 0.7696669029057406
+    }
+  ],
+  "runtime": 7.831,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_165643_859298",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_c691da133306bb07f01f.txt",
+  "stage": "broad"
+}

@@ -1,0 +1,82 @@
+{
+  "experiment_id": "011202f99446ef7b370d",
+  "dataset": "cora",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.95,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "cora",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.5,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      7
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.3722304283604136,
+      "NMI": 0.1774229497037622,
+      "ARI": 0.112403759713607,
+      "AMI": 0.17420072506048592,
+      "PUR": 0.40952732644017725,
+      "F_score": 0.8276246994780404,
+      "Pair_F1": 0.28355666223525855
+    },
+    {
+      "ACC": 0.3700147710487445,
+      "NMI": 0.17584607565358773,
+      "ARI": 0.10994229183524712,
+      "AMI": 0.17266886403901827,
+      "PUR": 0.42319054652880356,
+      "F_score": 0.829992543303379,
+      "Pair_F1": 0.279177254775818
+    },
+    {
+      "ACC": 0.3570901033973412,
+      "NMI": 0.17717406643118042,
+      "ARI": 0.11083353759467243,
+      "AMI": 0.17408250466389036,
+      "PUR": 0.40066469719350073,
+      "F_score": 0.8366369932480704,
+      "Pair_F1": 0.2740798002728278
+    }
+  ],
+  "runtime": 9.0,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/cora/community/20261203_153751_767462",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/cora_011202f99446ef7b370d.txt",
+  "stage": "broad"
+}

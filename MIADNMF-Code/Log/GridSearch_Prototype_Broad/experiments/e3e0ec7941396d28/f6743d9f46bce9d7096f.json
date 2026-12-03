@@ -1,0 +1,82 @@
+{
+  "experiment_id": "f6743d9f46bce9d7096f",
+  "dataset": "football",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.9,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "football",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.3,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      12
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8260869565217391,
+      "NMI": 0.8654307412103502,
+      "ARI": 0.7618907691826088,
+      "AMI": 0.8228304794244543,
+      "PUR": 0.8695652173913043,
+      "F_score": 0.979465776293823,
+      "Pair_F1": 0.7823008849557522
+    },
+    {
+      "ACC": 0.8608695652173913,
+      "NMI": 0.8908171118876694,
+      "ARI": 0.8108429750637746,
+      "AMI": 0.8549873620035483,
+      "PUR": 0.9043478260869565,
+      "F_score": 0.9844594033075709,
+      "Pair_F1": 0.8263695450324977
+    },
+    {
+      "ACC": 0.8,
+      "NMI": 0.8545002670833075,
+      "ARI": 0.7437539749482411,
+      "AMI": 0.8076689738411856,
+      "PUR": 0.8695652173913043,
+      "F_score": 0.9783369438426929,
+      "Pair_F1": 0.7653429602888087
+    }
+  ],
+  "runtime": 8.593,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/football/community/20261203_161717_241994",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/football_f6743d9f46bce9d7096f.txt",
+  "stage": "broad"
+}

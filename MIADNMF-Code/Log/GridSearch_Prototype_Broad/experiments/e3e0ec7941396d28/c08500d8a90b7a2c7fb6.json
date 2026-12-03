@@ -1,0 +1,82 @@
+{
+  "experiment_id": "c08500d8a90b7a2c7fb6",
+  "dataset": "texas",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.9,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "texas",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.7,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5240641711229946,
+      "NMI": 0.09489307094011225,
+      "ARI": 0.17190396106643976,
+      "AMI": 0.05993145362456284,
+      "PUR": 0.5882352941176471,
+      "F_score": 0.6441169123157632,
+      "Pair_F1": 0.5176406853118439
+    },
+    {
+      "ACC": 0.5721925133689839,
+      "NMI": 0.12733667846530916,
+      "ARI": 0.20538769203319215,
+      "AMI": 0.09291490886350665,
+      "PUR": 0.6149732620320856,
+      "F_score": 0.6486623944664835,
+      "Pair_F1": 0.5431216931216931
+    },
+    {
+      "ACC": 0.5721925133689839,
+      "NMI": 0.12733667846530916,
+      "ARI": 0.20538769203319215,
+      "AMI": 0.09291490886350666,
+      "PUR": 0.6149732620320856,
+      "F_score": 0.6486623944664835,
+      "Pair_F1": 0.5431216931216931
+    }
+  ],
+  "runtime": 7.488,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/texas/community/20261203_172918_926227",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/texas_c08500d8a90b7a2c7fb6.txt",
+  "stage": "broad"
+}

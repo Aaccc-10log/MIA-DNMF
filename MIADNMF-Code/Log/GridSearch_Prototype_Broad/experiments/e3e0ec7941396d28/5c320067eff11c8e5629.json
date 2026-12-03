@@ -1,0 +1,82 @@
+{
+  "experiment_id": "5c320067eff11c8e5629",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.6952380952380952,
+      "NMI": 0.5284275272569743,
+      "ARI": 0.5041568924053251,
+      "AMI": 0.5185419894262856,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8054257724189902,
+      "Pair_F1": 0.6987164527421237
+    },
+    {
+      "ACC": 0.7428571428571429,
+      "NMI": 0.5284865929004972,
+      "ARI": 0.58078230856854,
+      "AMI": 0.5189555682455229,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8407850081156855,
+      "Pair_F1": 0.7395607048032826
+    },
+    {
+      "ACC": 0.8,
+      "NMI": 0.5399423372066886,
+      "ARI": 0.6086922360187444,
+      "AMI": 0.5305914742294556,
+      "PUR": 0.819047619047619,
+      "F_score": 0.8514530166691252,
+      "Pair_F1": 0.7568220236657812
+    }
+  ],
+  "runtime": 7.191,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_170727_585695",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_5c320067eff11c8e5629.txt",
+  "stage": "refine"
+}

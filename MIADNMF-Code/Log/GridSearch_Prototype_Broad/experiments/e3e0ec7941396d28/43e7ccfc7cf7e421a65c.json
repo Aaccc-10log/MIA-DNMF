@@ -1,0 +1,82 @@
+{
+  "experiment_id": "43e7ccfc7cf7e421a65c",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 800,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5385312783318223,
+      "NMI": 0.00010001237014818878,
+      "ARI": -0.0014868494807478004,
+      "AMI": -0.0007574657670262357,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.301276599678308,
+      "Pair_F1": 0.6137604529416424
+    },
+    {
+      "ACC": 0.5584768812330009,
+      "NMI": 0.04543564316681035,
+      "ARI": 0.00885471788517015,
+      "AMI": 0.04471007472417491,
+      "PUR": 0.5584768812330009,
+      "F_score": 0.39985996359053355,
+      "Pair_F1": 0.5808036487823418
+    },
+    {
+      "ACC": 0.5312783318223028,
+      "NMI": 3.261821204515957e-05,
+      "ARI": -1.0630210409394884e-05,
+      "AMI": -0.0006991011173381875,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.42261718720221986,
+      "Pair_F1": 0.5614267722462688
+    }
+  ],
+  "runtime": 12.855,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_163716_761783",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_43e7ccfc7cf7e421a65c.txt",
+  "stage": "long"
+}

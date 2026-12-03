@@ -1,0 +1,82 @@
+{
+  "experiment_id": "402da9218710994cc970",
+  "dataset": "texas",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.9,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "texas",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.3,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.46524064171123,
+      "NMI": 0.06441863990591834,
+      "ARI": 0.1341364888072371,
+      "AMI": 0.039338234650904046,
+      "PUR": 0.5508021390374331,
+      "F_score": 0.7067395264116576,
+      "Pair_F1": 0.4232343909928352
+    },
+    {
+      "ACC": 0.48663101604278075,
+      "NMI": 0.0588820949784534,
+      "ARI": 0.13686907683266247,
+      "AMI": 0.03276443231147983,
+      "PUR": 0.5614973262032086,
+      "F_score": 0.6831705655235067,
+      "Pair_F1": 0.4536696169812799
+    },
+    {
+      "ACC": 0.4919786096256685,
+      "NMI": 0.04955685384698236,
+      "ARI": 0.11373412208536177,
+      "AMI": 0.022322991372697915,
+      "PUR": 0.5561497326203209,
+      "F_score": 0.6627070669574497,
+      "Pair_F1": 0.450608419620588
+    }
+  ],
+  "runtime": 7.227,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/texas/community/20261203_172911_282290",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/texas_402da9218710994cc970.txt",
+  "stage": "broad"
+}

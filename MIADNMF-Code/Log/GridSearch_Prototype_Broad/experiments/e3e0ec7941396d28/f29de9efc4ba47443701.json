@@ -1,0 +1,82 @@
+{
+  "experiment_id": "f29de9efc4ba47443701",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "adaptive",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.005,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5466908431550317,
+      "NMI": 0.0013254528836059085,
+      "ARI": 0.004574884491398841,
+      "AMI": 0.0005877592058319988,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.41838033874763686,
+      "Pair_F1": 0.5675100340541022
+    },
+    {
+      "ACC": 0.628286491387126,
+      "NMI": 0.05776508516392337,
+      "ARI": 0.06475006274509565,
+      "AMI": 0.05713970946845336,
+      "PUR": 0.628286491387126,
+      "F_score": 0.5246404647023001,
+      "Pair_F1": 0.5400864371388335
+    },
+    {
+      "ACC": 0.5339981867633726,
+      "NMI": 0.000562521265358417,
+      "ARI": 0.0020032655050230743,
+      "AMI": -0.00013448393684475888,
+      "PUR": 0.5557570262919311,
+      "F_score": 0.4583568898271729,
+      "Pair_F1": 0.5388947950396457
+    }
+  ],
+  "runtime": 8.754,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_163624_648681",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_f29de9efc4ba47443701.txt",
+  "stage": "refine"
+}

@@ -1,0 +1,82 @@
+{
+  "experiment_id": "9a53d67e32e04346ba01",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.01,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.1
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.1,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.6074342701722575,
+      "NMI": 0.032865400807506155,
+      "ARI": 0.0452977051923458,
+      "AMI": 0.03222843230735047,
+      "PUR": 0.6074342701722575,
+      "F_score": 0.5197665294933637,
+      "Pair_F1": 0.5255019594245376
+    },
+    {
+      "ACC": 0.5621033544877606,
+      "NMI": 0.016002262389617463,
+      "ARI": 0.014188324537281097,
+      "AMI": 0.01534701127629509,
+      "PUR": 0.5621033544877606,
+      "F_score": 0.4967194159484787,
+      "Pair_F1": 0.5173814243581686
+    },
+    {
+      "ACC": 0.5820489573889392,
+      "NMI": 0.017308456395599435,
+      "ARI": 0.02592873501732346,
+      "AMI": 0.016658899484944294,
+      "PUR": 0.5820489573889392,
+      "F_score": 0.5076326734320412,
+      "Pair_F1": 0.5182957197683616
+    }
+  ],
+  "runtime": 7.57,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/gene/community/20261203_162859_715902",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/gene_9a53d67e32e04346ba01.txt",
+  "stage": "broad"
+}

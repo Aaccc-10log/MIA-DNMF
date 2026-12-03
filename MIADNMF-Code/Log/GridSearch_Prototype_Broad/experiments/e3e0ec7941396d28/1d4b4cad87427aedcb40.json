@@ -1,0 +1,82 @@
+{
+  "experiment_id": "1d4b4cad87427aedcb40",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.95,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.3,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.7333333333333333,
+      "NMI": 0.5302640885681967,
+      "ARI": 0.5492592858510434,
+      "AMI": 0.5207773401868678,
+      "PUR": 0.8571428571428571,
+      "F_score": 0.8292826631315363,
+      "Pair_F1": 0.7194383926410071
+    },
+    {
+      "ACC": 0.7619047619047619,
+      "NMI": 0.5133297449347907,
+      "ARI": 0.5889973171828133,
+      "AMI": 0.5032106913256106,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8400539649228002,
+      "Pair_F1": 0.7488820899035067
+    },
+    {
+      "ACC": 0.8,
+      "NMI": 0.5616639701748413,
+      "ARI": 0.6172411643281661,
+      "AMI": 0.5527869160617189,
+      "PUR": 0.8380952380952381,
+      "F_score": 0.854698333087476,
+      "Pair_F1": 0.7621347500603719
+    }
+  ],
+  "runtime": 8.028,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/polbooks/community/20261203_170541_888180",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/polbooks_1d4b4cad87427aedcb40.txt",
+  "stage": "broad"
+}

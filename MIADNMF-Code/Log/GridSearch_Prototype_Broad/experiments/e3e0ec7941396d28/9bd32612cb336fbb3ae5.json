@@ -1,0 +1,82 @@
+{
+  "experiment_id": "9bd32612cb336fbb3ae5",
+  "dataset": "football",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2
+  },
+  "training_config": {
+    "data": "football",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "adaptive",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      12
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8782608695652174,
+      "NMI": 0.8803085738351368,
+      "ARI": 0.8131668875095892,
+      "AMI": 0.8419402832132465,
+      "PUR": 0.8956521739130435,
+      "F_score": 0.9843489843489843,
+      "Pair_F1": 0.8287795992714025
+    },
+    {
+      "ACC": 0.8869565217391304,
+      "NMI": 0.9025684649417175,
+      "ARI": 0.8437434398081782,
+      "AMI": 0.8716280977617875,
+      "PUR": 0.8956521739130435,
+      "F_score": 0.9871144733560562,
+      "Pair_F1": 0.8566142460684552
+    },
+    {
+      "ACC": 0.8,
+      "NMI": 0.8253125780212042,
+      "ARI": 0.7421431157338061,
+      "AMI": 0.7680480831053096,
+      "PUR": 0.8608695652173913,
+      "F_score": 0.9787163285666778,
+      "Pair_F1": 0.7634011090573013
+    }
+  ],
+  "runtime": 7.822,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Prototype/football/community/20261203_160933_271101",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Prototype_Broad/logs/football_9bd32612cb336fbb3ae5.txt",
+  "stage": "broad"
+}
