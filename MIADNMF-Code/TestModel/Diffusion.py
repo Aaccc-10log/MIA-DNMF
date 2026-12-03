@@ -9,11 +9,26 @@ def membership(H, eps=1e-8):
 
 
 class CommunityDiffusion(nn.Module):
-    def __init__(self, A, steps=2, alpha=0.3, rho=0.1, eps=1e-8):
+    def __init__(self, A, steps=2, alpha=0.3, rho=0.1, eps=1e-8,
+                 num_classes=None, diffusion_type="fixed"):
         super().__init__()
         if steps < 0 or not 0 <= alpha <= 1 or not 0 < rho <= 1:
             raise ValueError('Invalid diffusion parameters')
+        if diffusion_type not in ('fixed', 'adaptive'):
+            raise ValueError('diffusion_type must be fixed or adaptive')
+        self.diffusion_type = diffusion_type
         A = A.to_sparse_coo().coalesce()
+        if diffusion_type == 'adaptive':
+            if num_classes is None or num_classes < 1:
+                raise ValueError('adaptive diffusion requires num_classes >= 1')
+            # Start from the original restart diffusion polynomial. Each community
+            # can subsequently learn independent coefficients, without alpha tying them.
+            initial = [alpha * (1-alpha)**t for t in range(steps)]
+            initial.append((1-alpha)**steps)
+            initial = A.values().new_tensor(initial).clamp_min(eps)
+            self.logits = nn.Parameter(initial.log().repeat(num_classes, 1))
+        else:
+            self.register_parameter('logits', None)
         self.n = A.shape[0]
         self.steps, self.alpha, self.rho, self.eps = steps, alpha, rho, eps
         self.register_buffer('edge_index', A.indices())
@@ -52,7 +67,31 @@ class CommunityDiffusion(nn.Module):
             X = (1-self.alpha) * torch.sparse.mm(P, X) + self.alpha * H0
         return X.T
 
+    def community_weights(self):
+        if self.logits is None:
+            raise RuntimeError('community weights are only defined in adaptive mode')
+        return torch.softmax(self.logits, dim=1)
+
+    def node_weights(self, H, detach=True):
+        # Stop gradients through the routing input by default, not through beta.
+        Q = membership(H.detach() if detach else H, self.eps)
+        return Q @ self.community_weights()
+
+    def propagate_adaptive(self, H, P, detach=True):
+        omega = self.node_weights(H, detach)  # [N,T+1]
+        X = H.T                            # [N,K]
+        result = omega[:, 0:1] * X
+        for t in range(1, self.steps + 1):
+            X = torch.sparse.mm(P, X)
+            result = result + omega[:, t:t+1] * X
+        return result.T
+
     def forward(self, H, mode='community', detach=True):
-        if mode == 'none' or self.steps == 0 or self.alpha == 1:
+        if mode == 'none' or self.steps == 0:
             return H
-        return self.propagate(H, self.build_transition(H, mode, detach))
+        if self.diffusion_type == 'fixed' and self.alpha == 1:
+            return H
+        P = self.build_transition(H, mode, detach)
+        if self.diffusion_type == 'adaptive':
+            return self.propagate_adaptive(H, P, detach)
+        return self.propagate(H, P)

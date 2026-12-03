@@ -1,7 +1,7 @@
 import torch
 from torch import nn
 from .Initialization import deep_nmf_pretrain
-from .Diffusion import CommunityDiffusion
+from .Diffusion import CommunityDiffusion, membership
 from .Loss import (reconstruction_loss, diffusion_consistency_loss,
                    modularity_loss, graph_regularization_loss)
 
@@ -17,7 +17,9 @@ class CADDNMF(nn.Module):
         factors, H = deep_nmf_pretrain(A, config['layers'], config['pre_iterations'], self.eps)
         self.U_list = nn.ParameterList([nn.Parameter(U) for U in factors])
         self.H = nn.Parameter(H)
-        self.diffusion = CommunityDiffusion(A, config['diffusion_steps'], config['alpha'], config['rho'], self.eps)
+        self.diffusion = CommunityDiffusion(
+            A, config['diffusion_steps'], config['alpha'], config['rho'], self.eps,
+            num_classes=H.shape[0], diffusion_type=config.get('diffusion_type', 'fixed'))
 
     def get_basis(self):
         # Right-to-left multiplication keeps intermediates narrow.
@@ -55,6 +57,26 @@ class CADDNMF(nn.Module):
     def project_nonnegative(self):
         for p in [*self.U_list, self.H]:
             p.clamp_(min=self.eps)
+
+    @torch.no_grad()
+    def diffusion_diagnostics(self, use_diffusion=True):
+        if self.diffusion.logits is None or not use_diffusion:
+            return None
+        outputs = self(use_diffusion)
+        H, HD = outputs['H'], outputs['H_diff']
+        beta = self.diffusion.community_weights()
+        omega = self.diffusion.node_weights(H, detach=True)
+        steps = torch.arange(beta.shape[1], device=beta.device, dtype=beta.dtype)
+        pred = HD.argmax(dim=0)
+        return {
+            'beta': beta.cpu().tolist(),
+            'effective_order': (beta @ steps).cpu().tolist(),
+            'soft_size_before': membership(H, self.eps).sum(0).cpu().tolist(),
+            'soft_size_after': membership(HD, self.eps).sum(0).cpu().tolist(),
+            'hard_size_after': torch.bincount(pred, minlength=H.shape[0]).cpu().tolist(),
+            'mean_node_weights': omega.mean(0).cpu().tolist(),
+            'node_effective_order': (omega @ steps).cpu().tolist(),
+        }
 
     @torch.no_grad()
     def predict(self, use_diffusion=True):

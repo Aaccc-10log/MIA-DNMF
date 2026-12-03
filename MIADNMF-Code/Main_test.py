@@ -60,7 +60,7 @@ def run_experiment(graph, config, seed):
         if (epoch+1) % config['print_interval'] == 0 or epoch+1 == config['epochs']:
             print(f"seed={seed} epoch={epoch+1:04d} loss={info['total']:.6f} rec={info['rec']:.6f} diffusion={active}")
     active = config['epochs'] > config['warmup_epochs'] and config['mode'] != 'none'
-    return evaluate(model, graph, active), history
+    return evaluate(model, graph, active), history, model.diffusion_diagnostics(active)
 
 
 def main():
@@ -68,10 +68,11 @@ def main():
     parser.add_argument('--data', default='karate')
     parser.add_argument('--mode', choices=['none','vanilla','community','all'], default=None)
     parser.add_argument('--device', default='auto')
-    parser.add_argument('--joint', action='store_true', help='Differentiate through edge weights')
+    parser.add_argument('--joint', action='store_true', help='Differentiate through edge weights and adaptive routing Q')
+    parser.add_argument('--diffusion_type', choices=['fixed', 'adaptive'], default=None)
     parser.add_argument('--hidden_layers', nargs='*', type=int)
     for k, v in DEFAULT_CONFIG.items():
-        if k not in ('data','mode','detach'):
+        if k not in ('data','mode','detach','diffusion_type'):
             parser.add_argument('--'+k, type=type(v), default=None)
     args = parser.parse_args()
     config = get_config(args.data)
@@ -79,6 +80,10 @@ def main():
         if k != 'detach' and getattr(args, k, None) is not None:
             config[k] = getattr(args, k)
     config['detach'] = not args.joint
+    if config['diffusion_type'] == 'adaptive' and args.diffusion_steps is None:
+        config['diffusion_steps'] = 4
+    if config['diffusion_type'] == 'adaptive' and config['mode'] != 'none' and config['diffusion_steps'] < 1:
+        parser.error('adaptive diffusion requires diffusion_steps >= 1')
     if args.hidden_layers is not None:
         config['hidden_layers'] = args.hidden_layers
     if min(config['times'], config['epochs'], config['pre_iterations'], config['print_interval']) < 1 or config['warmup_epochs'] < 0:
@@ -95,20 +100,25 @@ def main():
     for mode in modes:
         cfg = {**config, 'mode': mode}
         print(f"\nDataset={args.data} mode={mode} layers={cfg['layers']} device={device}")
-        results, histories = [], []
+        results, histories, diagnostics = [], [], []
         for run in range(cfg['times']):
-            scores, history = run_experiment(graph, cfg, cfg['seed']+run)
+            scores, history, diagnostic = run_experiment(graph, cfg, cfg['seed']+run)
             results.append(scores)
             histories.extend({'run': run+1, **row} for row in history)
             print(f'Run {run+1}: {scores}')
+            if diagnostic is not None:
+                diagnostics.append({'run': run+1, 'seed': cfg['seed']+run, **diagnostic})
+                print('Effective orders:', [round(x, 4) for x in diagnostic['effective_order']])
         summary = {k: {'mean': float(np.mean([r[k] for r in results])),
                        'std': float(np.std([r[k] for r in results]))} for k in results[0]}
         for k, v in summary.items():
             print(f"{k:10s}: {v['mean']:.4f} ± {v['std']:.4f}")
-        out = ROOT/'Log'/'CADDNMF'/args.data/mode/stamp
+        out = ROOT/'Log'/('CADDNMF_Adaptive' if cfg['diffusion_type'] == 'adaptive' else 'CADDNMF')/args.data/mode/stamp
         out.mkdir(parents=True, exist_ok=True)
         (out/'config.json').write_text(json.dumps(cfg, indent=2), encoding='utf-8')
         (out/'results.json').write_text(json.dumps({'runs': results, 'summary': summary}, indent=2), encoding='utf-8')
+        if diagnostics:
+            (out/'diffusion_weights.json').write_text(json.dumps(diagnostics, indent=2), encoding='utf-8')
         with (out/'loss.csv').open('w', newline='', encoding='utf-8') as f:
             writer = csv.DictWriter(f, fieldnames=list(histories[0]))
             writer.writeheader()

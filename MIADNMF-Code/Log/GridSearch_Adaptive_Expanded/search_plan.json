@@ -1,0 +1,178 @@
+{
+  "plan_id": "8ef4fc8eeb008e17",
+  "anchors": {
+    "BZR": {
+      "mode": "community",
+      "alpha": 0.3,
+      "rho": 0.9,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.1,
+      "lambda_mod": 0.1,
+      "lambda_reg": 0.01
+    },
+    "citeseer": {
+      "mode": "community",
+      "alpha": 0.1,
+      "rho": 0.5,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.1,
+      "lambda_mod": 1.0,
+      "lambda_reg": 0.1
+    },
+    "cora": {
+      "mode": "community",
+      "alpha": 0.3,
+      "rho": 0.1,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.01,
+      "lambda_mod": 0.01,
+      "lambda_reg": 0.1
+    },
+    "cornell": {
+      "mode": "community",
+      "alpha": 0.1,
+      "rho": 0.1,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.01,
+      "lambda_mod": 0.01,
+      "lambda_reg": 0.01
+    },
+    "football": {
+      "mode": "community",
+      "alpha": 0.1,
+      "rho": 0.1,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.01,
+      "lambda_mod": 0.01,
+      "lambda_reg": 0.01
+    },
+    "gene": {
+      "mode": "community",
+      "alpha": 0.5,
+      "rho": 0.9,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.1,
+      "lambda_mod": 0.01,
+      "lambda_reg": 0.1
+    },
+    "karate": {
+      "mode": "community",
+      "alpha": 0.1,
+      "rho": 0.9,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.01,
+      "lambda_mod": 1.0,
+      "lambda_reg": 0.01
+    },
+    "polbooks": {
+      "mode": "community",
+      "alpha": 0.5,
+      "rho": 0.5,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.1,
+      "lambda_mod": 0.01,
+      "lambda_reg": 0.1
+    },
+    "terroristrel": {
+      "mode": "community",
+      "alpha": 0.1,
+      "rho": 0.1,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.01,
+      "lambda_mod": 0.01,
+      "lambda_reg": 0.01
+    },
+    "texas": {
+      "mode": "community",
+      "alpha": 0.9,
+      "rho": 0.1,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.01,
+      "lambda_mod": 0.01,
+      "lambda_reg": 0.01
+    },
+    "washington": {
+      "mode": "community",
+      "alpha": 0.9,
+      "rho": 0.1,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.01,
+      "lambda_mod": 0.01,
+      "lambda_reg": 0.01
+    },
+    "wisconsin": {
+      "mode": "community",
+      "alpha": 0.1,
+      "rho": 0.9,
+      "diffusion_steps": 4,
+      "lambda_diff": 0.01,
+      "lambda_mod": 0.1,
+      "lambda_reg": 0.01
+    }
+  },
+  "fixed": {
+    "epochs": 400,
+    "pre_iterations": 100,
+    "warmup_epochs": 50,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "times": 3,
+    "seed": 42,
+    "device": "cuda",
+    "print_interval": 100,
+    "diffusion_type": "adaptive"
+  },
+  "alternatives": {
+    "alpha": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "rho": [
+      0.1,
+      0.5,
+      0.9,
+      0.95
+    ],
+    "diffusion_steps": [
+      2,
+      4,
+      6
+    ],
+    "lambda_diff": [
+      0.001,
+      0.005,
+      0.01,
+      0.1
+    ],
+    "lambda_mod": [
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "lambda_reg": [
+      0.001,
+      0.005,
+      0.01,
+      0.1
+    ]
+  },
+  "max_alternatives": 3,
+  "joint": false,
+  "budget": 18,
+  "long_epochs": 800,
+  "long_top_k": 4,
+  "policy_version": 2,
+  "model": {
+    "Main_test.py": "ea31b05fb63947824e9abb1069ab69d47946dc055a442a17e4889d3ade675fc5",
+    "TestModel/CADDNMF.py": "8839bd556125bae6b54dd0ac752077f36729203c44e3afe7c3a360f61deec1b0",
+    "TestModel/Config.py": "0d98f8886208ed1b2ede3729759dd0d7e90aad31207578a9d917a513aeeea384",
+    "TestModel/Diffusion.py": "2c5c3ef6769755a84558670a570fc88d1edb336e09c5a8254d8ea4599cfb9b9a",
+    "TestModel/Initialization.py": "a0abcc4e3efb2a3598b03bd9cd97f5f95e4e8c8744463f546167f9888bfc0c21",
+    "TestModel/Loss.py": "b408b52d25d6398d55b4729972bd56fbe3379bf7dae1d7f4864d8a41d91f18e4",
+    "TestModel/__init__.py": "d9aab48fbf3ead577887908551a79d02c19b3d58770144fd2fd7fc828001c2f7"
+  }
+}
