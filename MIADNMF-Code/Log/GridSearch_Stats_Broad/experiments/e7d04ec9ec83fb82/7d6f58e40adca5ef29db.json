@@ -1,0 +1,85 @@
+{
+  "experiment_id": "7d6f58e40adca5ef29db",
+  "dataset": "cora",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.1,
+    "stats_strength": 0.5
+  },
+  "training_config": {
+    "data": "cora",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "stats",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.1,
+    "stats_strength": 0.5,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      7
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.4549483013293944,
+      "NMI": 0.28661310062609985,
+      "ARI": 0.2185625317429049,
+      "AMI": 0.28512494322086485,
+      "PUR": 0.4549483013293944,
+      "F_score": 0.8281629298115978,
+      "Pair_F1": 0.3835279186546578
+    },
+    {
+      "ACC": 0.474519940915805,
+      "NMI": 0.29828370759755557,
+      "ARI": 0.22357809576349916,
+      "AMI": 0.296814121857016,
+      "PUR": 0.474519940915805,
+      "F_score": 0.8261740464136855,
+      "Pair_F1": 0.3893436466482958
+    },
+    {
+      "ACC": 0.48522895125553916,
+      "NMI": 0.3017820028547379,
+      "ARI": 0.24224011800851125,
+      "AMI": 0.30032583843318167,
+      "PUR": 0.48522895125553916,
+      "F_score": 0.8335241837004834,
+      "Pair_F1": 0.4021120276592946
+    }
+  ],
+  "runtime": 9.716,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/cora/community/20261203_215456_595676",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/cora_7d6f58e40adca5ef29db.txt",
+  "stage": "refine"
+}

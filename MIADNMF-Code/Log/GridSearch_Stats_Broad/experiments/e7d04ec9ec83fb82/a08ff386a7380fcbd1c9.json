@@ -1,0 +1,85 @@
+{
+  "experiment_id": "a08ff386a7380fcbd1c9",
+  "dataset": "wisconsin",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.1,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1,
+    "stats_strength": 0.5
+  },
+  "training_config": {
+    "data": "wisconsin",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "stats",
+    "alpha": 0.5,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 1.0,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1,
+    "stats_strength": 0.5,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.33584905660377357,
+      "NMI": 0.06069001924605495,
+      "ARI": 0.008179969696333006,
+      "AMI": 0.037632313910115074,
+      "PUR": 0.49433962264150944,
+      "F_score": 0.7113956156772752,
+      "Pair_F1": 0.29315190060641916
+    },
+    {
+      "ACC": 0.3018867924528302,
+      "NMI": 0.0388610574976649,
+      "ARI": -0.0071583241736489665,
+      "AMI": 0.015778316747373216,
+      "PUR": 0.46037735849056605,
+      "F_score": 0.7134400350800263,
+      "Pair_F1": 0.27348526959421904
+    },
+    {
+      "ACC": 0.32452830188679244,
+      "NMI": 0.05648020559261688,
+      "ARI": 0.010939318417259968,
+      "AMI": 0.03408446337655532,
+      "PUR": 0.49056603773584906,
+      "F_score": 0.7232939593597277,
+      "Pair_F1": 0.27982903342087645
+    }
+  ],
+  "runtime": 9.018,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/wisconsin/community/20261204_032349_433183",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/wisconsin_a08ff386a7380fcbd1c9.txt",
+  "stage": "broad"
+}

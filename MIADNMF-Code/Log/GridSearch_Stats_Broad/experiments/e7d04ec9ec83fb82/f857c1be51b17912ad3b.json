@@ -1,0 +1,85 @@
+{
+  "experiment_id": "f857c1be51b17912ad3b",
+  "dataset": "BZR",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.95,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.5,
+    "stats_strength": 0.5
+  },
+  "training_config": {
+    "data": "BZR",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "stats",
+    "alpha": 0.7,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.5,
+    "stats_strength": 0.5,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      10
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.36936252503625944,
+      "NMI": 0.0027990205313939026,
+      "ARI": -0.0022294428494235574,
+      "AMI": 0.0007385997962514674,
+      "PUR": 0.4663996132329581,
+      "F_score": 0.5314978534407003,
+      "Pair_F1": 0.441347103495177
+    },
+    {
+      "ACC": 0.30962083016782926,
+      "NMI": 0.0023130487484012215,
+      "ARI": -0.0013355920588729471,
+      "AMI": 0.0004918825761060086,
+      "PUR": 0.4662614821465571,
+      "F_score": 0.6572739361948237,
+      "Pair_F1": 0.3351425567384893
+    },
+    {
+      "ACC": 0.2989156709717522,
+      "NMI": 0.0020491106020536294,
+      "ARI": -0.0005056919778315265,
+      "AMI": 0.0002785395475848636,
+      "PUR": 0.4662614821465571,
+      "F_score": 0.6838989181561137,
+      "Pair_F1": 0.293679040996891
+    }
+  ],
+  "runtime": 9.944,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/BZR/community/20261203_201712_833380",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/BZR_f857c1be51b17912ad3b.txt",
+  "stage": "broad"
+}

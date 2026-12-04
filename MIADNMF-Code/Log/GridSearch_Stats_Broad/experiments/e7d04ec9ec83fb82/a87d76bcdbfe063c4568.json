@@ -1,0 +1,85 @@
+{
+  "experiment_id": "a87d76bcdbfe063c4568",
+  "dataset": "citeseer",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1,
+    "stats_strength": 1.0
+  },
+  "training_config": {
+    "data": "citeseer",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "stats",
+    "alpha": 0.9,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.1,
+    "stats_strength": 1.0,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      6
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.3294082125603865,
+      "NMI": 0.12842358732756043,
+      "ARI": 0.06508900012419216,
+      "AMI": 0.12641380696896198,
+      "PUR": 0.36745169082125606,
+      "F_score": 0.7922636737951141,
+      "Pair_F1": 0.26345523226677464
+    },
+    {
+      "ACC": 0.34631642512077293,
+      "NMI": 0.13018609427155503,
+      "ARI": 0.07596814521782784,
+      "AMI": 0.12810726475940196,
+      "PUR": 0.3671497584541063,
+      "F_score": 0.786928419050605,
+      "Pair_F1": 0.2764345294025213
+    },
+    {
+      "ACC": 0.33303140096618356,
+      "NMI": 0.11489795705888642,
+      "ARI": 0.07271656897124658,
+      "AMI": 0.11279425841316743,
+      "PUR": 0.3822463768115942,
+      "F_score": 0.7783008983980828,
+      "Pair_F1": 0.27800295783340645
+    }
+  ],
+  "runtime": 10.22,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/citeseer/community/20261203_210932_797126",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/citeseer_a87d76bcdbfe063c4568.txt",
+  "stage": "broad"
+}

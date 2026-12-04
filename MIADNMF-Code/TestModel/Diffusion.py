@@ -1,3 +1,4 @@
+import math
 import torch
 from torch import nn
 
@@ -10,15 +11,15 @@ def membership(H, eps=1e-8):
 
 class CommunityDiffusion(nn.Module):
     def __init__(self, A, steps=2, alpha=0.3, rho=0.1, eps=1e-8,
-                 num_classes=None, diffusion_type="fixed"):
+                 num_classes=None, diffusion_type="fixed", stats_strength=0.0, stats_hidden=16):
         super().__init__()
         if steps < 0 or not 0 <= alpha <= 1 or not 0 < rho <= 1:
             raise ValueError('Invalid diffusion parameters')
-        if diffusion_type not in ('fixed', 'adaptive'):
-            raise ValueError('diffusion_type must be fixed or adaptive')
+        if diffusion_type not in ('fixed', 'adaptive', 'stats'):
+            raise ValueError('diffusion_type must be fixed, adaptive or stats')
         self.diffusion_type = diffusion_type
         A = A.to_sparse_coo().coalesce()
-        if diffusion_type == 'adaptive':
+        if diffusion_type in ('adaptive', 'stats'):
             if num_classes is None or num_classes < 1:
                 raise ValueError('adaptive diffusion requires num_classes >= 1')
             # Start from the original restart diffusion polynomial. Each community
@@ -29,6 +30,15 @@ class CommunityDiffusion(nn.Module):
             self.logits = nn.Parameter(initial.log().repeat(num_classes, 1))
         else:
             self.register_parameter('logits', None)
+        self.stats_strength = stats_strength
+        self.stats_net = None
+        if diffusion_type == 'stats':
+            self.stats_net = nn.Sequential(nn.Linear(4, stats_hidden), nn.Tanh(),
+                                           nn.Linear(stats_hidden, steps+1)).to(A.device)
+            # Initially exactly the restart polynomial; learn structural corrections.
+            nn.init.zeros_(self.stats_net[-1].weight)
+            nn.init.zeros_(self.stats_net[-1].bias)
+            self.logits.requires_grad_(False)
         self.n = A.shape[0]
         self.steps, self.alpha, self.rho, self.eps = steps, alpha, rho, eps
         self.register_buffer('edge_index', A.indices())
@@ -67,15 +77,44 @@ class CommunityDiffusion(nn.Module):
             X = (1-self.alpha) * torch.sparse.mm(P, X) + self.alpha * H0
         return X.T
 
-    def community_weights(self):
+    def community_statistics(self, Q):
+        """Soft expected statistics for an undirected loop-free graph.
+        All operations O(EK+NK); no dense adjacency or pair matrix.
+        """
+        src, dst = self.edge_index
+        mask = src != dst
+        src, dst, w = src[mask], dst[mask], self.edge_weight[mask]
+        degree = w.new_zeros(self.n).index_add(0, src, w)
+        mass = Q.sum(0)
+        volume = (degree[:, None] * Q).sum(0)
+        internal = (w[:, None] * Q[src] * Q[dst]).sum(0)
+        possible = (mass.square() - Q.square().sum(0)).clamp_min(0)
+        # density is bounded for binary graphs; clamp also protects tiny masses.
+        density = (internal / possible.clamp_min(self.eps)).clamp(0, 1)
+        retention = (internal / volume.clamp_min(self.eps)).clamp(0, 1)
+        mean_degree = volume / mass.clamp_min(self.eps)
+        features = torch.stack((torch.log1p(mass)/math.log1p(self.n),
+                                density, retention,
+                                torch.log1p(mean_degree)/math.log1p(self.n)), dim=1)
+        return features, dict(soft_size=mass, internal_edges=internal/2,
+                              volume=volume, boundary= (volume-internal).clamp_min(0),
+                              density=density, retention=retention, mean_degree=mean_degree)
+
+    def community_weights(self, H=None, detach=True):
         if self.logits is None:
-            raise RuntimeError('community weights are only defined in adaptive mode')
-        return torch.softmax(self.logits, dim=1)
+            raise RuntimeError('community weights require adaptive or stats mode')
+        logits = self.logits
+        if self.stats_net is not None:
+            if H is None:
+                raise ValueError('stats routing requires H')
+            Q = membership(H.detach() if detach else H, self.eps)
+            features, _ = self.community_statistics(Q)
+            logits = logits + self.stats_strength * torch.tanh(self.stats_net(features))
+        return torch.softmax(logits, dim=1)
 
     def node_weights(self, H, detach=True):
-        # Stop gradients through the routing input by default, not through beta.
         Q = membership(H.detach() if detach else H, self.eps)
-        return Q @ self.community_weights()
+        return Q @ self.community_weights(H, detach)
 
     def propagate_adaptive(self, H, P, detach=True):
         omega = self.node_weights(H, detach)  # [N,T+1]
@@ -92,6 +131,6 @@ class CommunityDiffusion(nn.Module):
         if self.diffusion_type == 'fixed' and self.alpha == 1:
             return H
         P = self.build_transition(H, mode, detach)
-        if self.diffusion_type == 'adaptive':
+        if self.diffusion_type in ('adaptive', 'stats'):
             return self.propagate_adaptive(H, P, detach)
         return self.propagate(H, P)

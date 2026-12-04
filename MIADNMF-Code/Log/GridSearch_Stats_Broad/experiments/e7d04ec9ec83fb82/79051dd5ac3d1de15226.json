@@ -1,0 +1,85 @@
+{
+  "experiment_id": "79051dd5ac3d1de15226",
+  "dataset": "football",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.5,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5,
+    "stats_strength": 0.5
+  },
+  "training_config": {
+    "data": "football",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "stats",
+    "alpha": 0.5,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.001,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.5,
+    "stats_strength": 0.5,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      12
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.8434782608695652,
+      "NMI": 0.8477860103310189,
+      "ARI": 0.7851751775543383,
+      "AMI": 0.798522924817341,
+      "PUR": 0.8695652173913043,
+      "F_score": 0.9822022621423819,
+      "Pair_F1": 0.8029465930018416
+    },
+    {
+      "ACC": 0.8869565217391304,
+      "NMI": 0.8965014549068979,
+      "ARI": 0.8430225777407331,
+      "AMI": 0.8627506982414446,
+      "PUR": 0.9130434782608695,
+      "F_score": 0.9872114266733101,
+      "Pair_F1": 0.8558052434456929
+    },
+    {
+      "ACC": 0.808695652173913,
+      "NMI": 0.854345623950402,
+      "ARI": 0.7731759610118717,
+      "AMI": 0.8071137455624396,
+      "PUR": 0.8782608695652174,
+      "F_score": 0.9812952032587913,
+      "Pair_F1": 0.7918593894542091
+    }
+  ],
+  "runtime": 9.387,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/football/community/20261203_230403_410039",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/football_79051dd5ac3d1de15226.txt",
+  "stage": "refine"
+}

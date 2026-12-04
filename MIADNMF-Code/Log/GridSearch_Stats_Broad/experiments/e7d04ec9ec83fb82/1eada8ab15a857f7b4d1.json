@@ -1,0 +1,85 @@
+{
+  "experiment_id": "1eada8ab15a857f7b4d1",
+  "dataset": "karate",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.95,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.1,
+    "stats_strength": 2.0
+  },
+  "training_config": {
+    "data": "karate",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "stats",
+    "alpha": 0.9,
+    "rho": 0.95,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 1.0,
+    "proto_temperature": 0.1,
+    "stats_strength": 2.0,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      16,
+      8
+    ],
+    "layers": [
+      16,
+      8,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.9411764705882353,
+      "NMI": 0.7329020521438062,
+      "ARI": 0.7716727716727717,
+      "AMI": 0.726817782293988,
+      "PUR": 0.9411764705882353,
+      "F_score": 0.8888888888888888,
+      "Pair_F1": 0.8827838827838828
+    },
+    {
+      "ACC": 0.6176470588235294,
+      "NMI": 0.18895471154151858,
+      "ARI": 0.03914851969659897,
+      "AMI": 0.16330847602491755,
+      "PUR": 0.6176470588235294,
+      "F_score": 0.3695150115473441,
+      "Pair_F1": 0.6037735849056604
+    },
+    {
+      "ACC": 1.0,
+      "NMI": 1.0,
+      "ARI": 1.0,
+      "AMI": 1.0,
+      "PUR": 1.0,
+      "F_score": 1.0,
+      "Pair_F1": 1.0
+    }
+  ],
+  "runtime": 8.433,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/karate/community/20261204_002538_018877",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/karate_1eada8ab15a857f7b4d1.txt",
+  "stage": "broad"
+}

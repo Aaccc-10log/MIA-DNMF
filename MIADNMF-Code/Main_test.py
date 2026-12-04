@@ -69,7 +69,7 @@ def main():
     parser.add_argument('--mode', choices=['none','vanilla','community','all'], default=None)
     parser.add_argument('--device', default='auto')
     parser.add_argument('--joint', action='store_true', help='Differentiate through edge weights and adaptive routing Q')
-    parser.add_argument('--diffusion_type', choices=['fixed', 'adaptive'], default=None)
+    parser.add_argument('--diffusion_type', choices=['fixed', 'adaptive', 'stats'], default=None)
     parser.add_argument('--hidden_layers', nargs='*', type=int)
     for k, v in DEFAULT_CONFIG.items():
         if k not in ('data','mode','detach','diffusion_type'):
@@ -80,12 +80,16 @@ def main():
         if k != 'detach' and getattr(args, k, None) is not None:
             config[k] = getattr(args, k)
     config['detach'] = not args.joint
-    if config['diffusion_type'] == 'adaptive' and args.diffusion_steps is None:
+    if config['diffusion_type'] in ('adaptive', 'stats') and args.diffusion_steps is None:
         config['diffusion_steps'] = 4
-    if config['diffusion_type'] == 'adaptive' and config['mode'] != 'none' and config['diffusion_steps'] < 1:
+    if config['diffusion_type'] in ('adaptive', 'stats') and config['mode'] != 'none' and config['diffusion_steps'] < 1:
         parser.error('adaptive diffusion requires diffusion_steps >= 1')
     if not np.isfinite(config['lambda_proto']) or config['lambda_proto'] < 0 or not np.isfinite(config['proto_temperature']) or config['proto_temperature'] <= 0:
         parser.error('Invalid prototype loss weight or temperature')
+    if config['stats_hidden'] < 1 or not np.isfinite(config['stats_strength']) or config['stats_strength'] < 0:
+        parser.error('Invalid statistics routing parameters')
+    if config['diffusion_type'] == 'stats' and config['stats_strength'] <= 0:
+        parser.error('stats mode requires positive stats_strength')
     if args.hidden_layers is not None:
         config['hidden_layers'] = args.hidden_layers
     if min(config['times'], config['epochs'], config['pre_iterations'], config['print_interval']) < 1 or config['warmup_epochs'] < 0:
@@ -115,7 +119,7 @@ def main():
                        'std': float(np.std([r[k] for r in results]))} for k in results[0]}
         for k, v in summary.items():
             print(f"{k:10s}: {v['mean']:.4f} ± {v['std']:.4f}")
-        out = ROOT/'Log'/('CADDNMF_Prototype' if cfg['lambda_proto'] > 0 else ('CADDNMF_Adaptive' if cfg['diffusion_type'] == 'adaptive' else 'CADDNMF'))/args.data/mode/stamp
+        out = ROOT/'Log'/('CADDNMF_Stats' if cfg['diffusion_type'] == 'stats' else 'CADDNMF_Prototype' if cfg['lambda_proto'] > 0 else ('CADDNMF_Adaptive' if cfg['diffusion_type'] == 'adaptive' else 'CADDNMF'))/args.data/mode/stamp
         out.mkdir(parents=True, exist_ok=True)
         (out/'config.json').write_text(json.dumps(cfg, indent=2), encoding='utf-8')
         (out/'results.json').write_text(json.dumps({'runs': results, 'summary': summary}, indent=2), encoding='utf-8')

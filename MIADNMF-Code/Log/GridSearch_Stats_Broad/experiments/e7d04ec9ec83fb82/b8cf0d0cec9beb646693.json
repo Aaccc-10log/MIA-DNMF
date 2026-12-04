@@ -1,0 +1,85 @@
+{
+  "experiment_id": "b8cf0d0cec9beb646693",
+  "dataset": "washington",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.9,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1,
+    "stats_strength": 1.0
+  },
+  "training_config": {
+    "data": "washington",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "stats",
+    "alpha": 0.5,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1,
+    "stats_strength": 1.0,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.47391304347826085,
+      "NMI": 0.09093940990177096,
+      "ARI": 0.15578778449713557,
+      "AMI": 0.062006946864535284,
+      "PUR": 0.5478260869565217,
+      "F_score": 0.6896489917849141,
+      "Pair_F1": 0.4587653034644439
+    },
+    {
+      "ACC": 0.5130434782608696,
+      "NMI": 0.1454247665409735,
+      "ARI": 0.23109242207964242,
+      "AMI": 0.11777783634784281,
+      "PUR": 0.6086956521739131,
+      "F_score": 0.7092159893323635,
+      "Pair_F1": 0.5122757078229044
+    },
+    {
+      "ACC": 0.5173913043478261,
+      "NMI": 0.13429065006881508,
+      "ARI": 0.21654790393437334,
+      "AMI": 0.10662393663357839,
+      "PUR": 0.6,
+      "F_score": 0.7103094945621237,
+      "Pair_F1": 0.4988337739076349
+    }
+  ],
+  "runtime": 8.491,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/washington/community/20261204_024007_788761",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/washington_b8cf0d0cec9beb646693.txt",
+  "stage": "broad"
+}

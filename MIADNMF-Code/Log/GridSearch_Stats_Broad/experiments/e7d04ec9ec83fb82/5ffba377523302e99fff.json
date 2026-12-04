@@ -1,0 +1,85 @@
+{
+  "experiment_id": "5ffba377523302e99fff",
+  "dataset": "polbooks",
+  "params": {
+    "mode": "community",
+    "alpha": 0.5,
+    "rho": 0.5,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5,
+    "stats_strength": 1.0
+  },
+  "training_config": {
+    "data": "polbooks",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "stats",
+    "alpha": 0.5,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5,
+    "stats_strength": 1.0,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "layers": [
+      32,
+      16,
+      3
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.7904761904761904,
+      "NMI": 0.5358173450416496,
+      "ARI": 0.5762767259718805,
+      "AMI": 0.5262387480366881,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8363907531692767,
+      "Pair_F1": 0.7397390272835113
+    },
+    {
+      "ACC": 0.7333333333333333,
+      "NMI": 0.5640941259926843,
+      "ARI": 0.5682074884373295,
+      "AMI": 0.5552654668036695,
+      "PUR": 0.8476190476190476,
+      "F_score": 0.8357459379615952,
+      "Pair_F1": 0.7320481927710843
+    },
+    {
+      "ACC": 0.8285714285714286,
+      "NMI": 0.5422073254984395,
+      "ARI": 0.6445460244001123,
+      "AMI": 0.5326859126431045,
+      "PUR": 0.8285714285714286,
+      "F_score": 0.8624346527259149,
+      "Pair_F1": 0.7820118343195266
+    }
+  ],
+  "runtime": 8.246,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/polbooks/community/20261204_004751_037243",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/polbooks_5ffba377523302e99fff.txt",
+  "stage": "broad"
+}

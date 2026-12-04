@@ -1,0 +1,85 @@
+{
+  "experiment_id": "43d3b0e10921e929b74c",
+  "dataset": "citeseer",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2,
+    "stats_strength": 2.0
+  },
+  "training_config": {
+    "data": "citeseer",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "stats",
+    "alpha": 0.1,
+    "rho": 0.1,
+    "detach": true,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.05,
+    "proto_temperature": 0.2,
+    "stats_strength": 2.0,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      256,
+      64
+    ],
+    "layers": [
+      256,
+      64,
+      6
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.34541062801932365,
+      "NMI": 0.13531572353121435,
+      "ARI": 0.09152294630153923,
+      "AMI": 0.1336349517712401,
+      "PUR": 0.3602053140096618,
+      "F_score": 0.7902143618140607,
+      "Pair_F1": 0.28877832162848815
+    },
+    {
+      "ACC": 0.3571859903381642,
+      "NMI": 0.14858189148657625,
+      "ARI": 0.08901421303162811,
+      "AMI": 0.14645188871006298,
+      "PUR": 0.37530193236714976,
+      "F_score": 0.7853446093774858,
+      "Pair_F1": 0.2890894220712325
+    },
+    {
+      "ACC": 0.35054347826086957,
+      "NMI": 0.12821158654954332,
+      "ARI": 0.0950959677762529,
+      "AMI": 0.12606931836872884,
+      "PUR": 0.3765096618357488,
+      "F_score": 0.7894909589315987,
+      "Pair_F1": 0.2924089316792715
+    }
+  ],
+  "runtime": 9.304,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/citeseer/community/20261203_210338_731007",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/citeseer_43d3b0e10921e929b74c.txt",
+  "stage": "broad"
+}

@@ -1,0 +1,85 @@
+{
+  "experiment_id": "f78142e1742cbd69d0ed",
+  "dataset": "texas",
+  "params": {
+    "mode": "community",
+    "alpha": 0.7,
+    "rho": 0.9,
+    "diffusion_steps": 6,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.5,
+    "stats_strength": 1.0
+  },
+  "training_config": {
+    "data": "texas",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 6,
+    "diffusion_type": "stats",
+    "alpha": 0.7,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.001,
+    "lambda_reg": 0.01,
+    "lambda_proto": 0.01,
+    "proto_temperature": 0.5,
+    "stats_strength": 1.0,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5989304812834224,
+      "NMI": 0.20106362666886668,
+      "ARI": 0.2907997689973208,
+      "AMI": 0.17207726757098857,
+      "PUR": 0.6577540106951871,
+      "F_score": 0.7315448658649398,
+      "Pair_F1": 0.559033581522565
+    },
+    {
+      "ACC": 0.6256684491978609,
+      "NMI": 0.21886635329463622,
+      "ARI": 0.2782501075065815,
+      "AMI": 0.1897100194535395,
+      "PUR": 0.6737967914438503,
+      "F_score": 0.70944519101555,
+      "Pair_F1": 0.565897031406855
+    },
+    {
+      "ACC": 0.6310160427807486,
+      "NMI": 0.21742330502669832,
+      "ARI": 0.269101632739729,
+      "AMI": 0.18773949602293827,
+      "PUR": 0.6631016042780749,
+      "F_score": 0.6981573559520328,
+      "Pair_F1": 0.5660218671152228
+    }
+  ],
+  "runtime": 9.323,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/texas/community/20261204_020231_108036",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/texas_f78142e1742cbd69d0ed.txt",
+  "stage": "broad"
+}

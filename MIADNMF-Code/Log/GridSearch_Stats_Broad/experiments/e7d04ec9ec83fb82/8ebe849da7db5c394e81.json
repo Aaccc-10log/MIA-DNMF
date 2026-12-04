@@ -1,0 +1,85 @@
+{
+  "experiment_id": "8ebe849da7db5c394e81",
+  "dataset": "cornell",
+  "params": {
+    "mode": "community",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2,
+    "stats_strength": 0.5
+  },
+  "training_config": {
+    "data": "cornell",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "stats",
+    "alpha": 0.9,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.01,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.2,
+    "stats_strength": 0.5,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      5
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.4,
+      "NMI": 0.09469671683147377,
+      "ARI": 0.02974138941390763,
+      "AMI": 0.05816993120651849,
+      "PUR": 0.48717948717948717,
+      "F_score": 0.5743068556655078,
+      "Pair_F1": 0.3797090153286568
+    },
+    {
+      "ACC": 0.36923076923076925,
+      "NMI": 0.06509117436210658,
+      "ARI": 0.009010296741672462,
+      "AMI": 0.028909958985658624,
+      "PUR": 0.46153846153846156,
+      "F_score": 0.6109607577807848,
+      "Pair_F1": 0.3512903680722042
+    },
+    {
+      "ACC": 0.38461538461538464,
+      "NMI": 0.06534508767973252,
+      "ARI": 0.05874873356511227,
+      "AMI": 0.0345504326094669,
+      "PUR": 0.4666666666666667,
+      "F_score": 0.7229663997605328,
+      "Pair_F1": 0.33321325648414984
+    }
+  ],
+  "runtime": 8.496,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/cornell/community/20261203_222216_184342",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/cornell_8ebe849da7db5c394e81.txt",
+  "stage": "broad"
+}

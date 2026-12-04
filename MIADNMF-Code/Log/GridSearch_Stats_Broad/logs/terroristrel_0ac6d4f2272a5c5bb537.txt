@@ -1,0 +1,30 @@
+Command: ['/home/lh/anaconda3/bin/python', '-u', '/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Main_test.py', '--data', 'terroristrel', '--mode', 'community', '--alpha', '0.9', '--rho', '0.95', '--diffusion_steps', '2', '--lambda_diff', '0.01', '--lambda_mod', '0.1', '--lambda_reg', '0.01', '--lambda_proto', '1.0', '--proto_temperature', '0.1', '--stats_strength', '2.0', '--epochs', '400', '--pre_iterations', '100', '--warmup_epochs', '50', '--learning_rate', '0.005', '--weight_decay', '0.0', '--times', '3', '--seed', '42', '--device', 'cuda', '--print_interval', '100', '--diffusion_type', 'stats', '--stats_hidden', '16']
+nodes 881, edes 8592.0, classes 2
+
+Dataset=terroristrel mode=community layers=[64, 16, 2] device=cuda
+seed=42 epoch=0100 loss=0.868603 rec=0.910138 proto=0.000718 diffusion=True
+seed=42 epoch=0200 loss=0.865783 rec=0.907631 proto=0.000373 diffusion=True
+seed=42 epoch=0300 loss=0.863471 rec=0.905522 proto=0.000166 diffusion=True
+seed=42 epoch=0400 loss=0.862282 rec=0.904167 proto=0.000322 diffusion=True
+Run 1: {'ACC': 0.5244040862656073, 'NMI': 0.08774682068751077, 'ARI': -0.06529937061929554, 'AMI': 0.0868098386618409, 'PUR': 0.7900113507377979, 'F_score': 0.3243586611287564, 'Pair_F1': 0.6039486875217382}
+Effective orders: [0.6504, 0.6473]
+seed=43 epoch=0100 loss=0.865538 rec=0.906403 proto=0.001444 diffusion=True
+seed=43 epoch=0200 loss=0.863354 rec=0.904093 proto=0.001379 diffusion=True
+seed=43 epoch=0300 loss=0.861431 rec=0.903141 proto=0.000536 diffusion=True
+seed=43 epoch=0400 loss=0.860441 rec=0.902633 proto=0.000353 diffusion=True
+Run 2: {'ACC': 0.5119182746878547, 'NMI': 0.10507548343084577, 'ARI': -0.04566408507361796, 'AMI': 0.10418114953061561, 'PUR': 0.7900113507377979, 'F_score': 0.3485242443176855, 'Pair_F1': 0.5939506115971038}
+Effective orders: [0.2865, 0.2962]
+seed=44 epoch=0100 loss=0.859994 rec=0.909523 proto=0.000073 diffusion=True
+seed=44 epoch=0200 loss=0.857706 rec=0.907085 proto=0.000225 diffusion=True
+seed=44 epoch=0300 loss=0.855716 rec=0.905252 proto=0.000064 diffusion=True
+seed=44 epoch=0400 loss=0.854475 rec=0.904019 proto=0.000059 diffusion=True
+Run 3: {'ACC': 0.601589103291714, 'NMI': 0.1589750356481177, 'ARI': 0.029396774929043547, 'AMI': 0.1581695612519573, 'PUR': 0.7900113507377979, 'F_score': 0.4115916725181713, 'Pair_F1': 0.5948135789615832}
+Effective orders: [0.6892, 0.6897]
+ACC       : 0.5460 ± 0.0397
+NMI       : 0.1173 ± 0.0303
+ARI       : -0.0272 ± 0.0408
+AMI       : 0.1164 ± 0.0304
+PUR       : 0.7900 ± 0.0000
+F_score   : 0.3615 ± 0.0368
+Pair_F1   : 0.5976 ± 0.0045
+Saved: /home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/terroristrel/community/20261204_013811_786238

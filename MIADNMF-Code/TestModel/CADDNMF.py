@@ -19,7 +19,8 @@ class CADDNMF(nn.Module):
         self.H = nn.Parameter(H)
         self.diffusion = CommunityDiffusion(
             A, config['diffusion_steps'], config['alpha'], config['rho'], self.eps,
-            num_classes=H.shape[0], diffusion_type=config.get('diffusion_type', 'fixed'))
+            num_classes=H.shape[0], diffusion_type=config.get('diffusion_type', 'fixed'),
+            stats_strength=config.get('stats_strength', 0.), stats_hidden=config.get('stats_hidden', 16))
 
     def get_basis(self):
         # Right-to-left multiplication keeps intermediates narrow.
@@ -76,11 +77,14 @@ class CADDNMF(nn.Module):
             return None
         outputs = self(use_diffusion)
         H, HD = outputs['H'], outputs['H_diff']
-        beta = self.diffusion.community_weights()
+        beta = self.diffusion.community_weights(H, detach=True)
         omega = self.diffusion.node_weights(H, detach=True)
         steps = torch.arange(beta.shape[1], device=beta.device, dtype=beta.dtype)
         pred = HD.argmax(dim=0)
+        features, statistics = self.diffusion.community_statistics(membership(H, self.eps))
         return {
+            'statistics': {k: v.cpu().tolist() for k,v in statistics.items()},
+            'statistics_features': features.cpu().tolist(),
             'beta': beta.cpu().tolist(),
             'effective_order': (beta @ steps).cpu().tolist(),
             'soft_size_before': membership(H, self.eps).sum(0).cpu().tolist(),

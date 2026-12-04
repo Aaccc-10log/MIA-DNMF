@@ -1,0 +1,85 @@
+{
+  "experiment_id": "ec6582667de65601d116",
+  "dataset": "terroristrel",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.9,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.5,
+    "stats_strength": 4.0
+  },
+  "training_config": {
+    "data": "terroristrel",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "stats",
+    "alpha": 0.3,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.001,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.1,
+    "lambda_proto": 0.1,
+    "proto_temperature": 0.5,
+    "stats_strength": 4.0,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.5221339387060159,
+      "NMI": 0.09736860722852984,
+      "ARI": -0.06726081954025587,
+      "AMI": 0.09643971542652788,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.3222604849095694,
+      "Pair_F1": 0.6044009020787031
+    },
+    {
+      "ACC": 0.5017026106696936,
+      "NMI": 0.08708078088522377,
+      "ARI": -0.049929203202838016,
+      "AMI": 0.08616420466207204,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.34388990329343344,
+      "Pair_F1": 0.5953663927930933
+    },
+    {
+      "ACC": 0.5879682179341658,
+      "NMI": 0.14608047829086918,
+      "ARI": 0.015959504815954505,
+      "AMI": 0.14525950439797827,
+      "PUR": 0.7900113507377979,
+      "F_score": 0.4019807396287862,
+      "Pair_F1": 0.5919861473965612
+    }
+  ],
+  "runtime": 8.705,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/terroristrel/community/20261204_014122_391048",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/terroristrel_ec6582667de65601d116.txt",
+  "stage": "broad"
+}

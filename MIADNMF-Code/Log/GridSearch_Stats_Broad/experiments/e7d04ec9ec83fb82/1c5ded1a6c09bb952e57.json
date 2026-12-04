@@ -1,0 +1,85 @@
+{
+  "experiment_id": "1c5ded1a6c09bb952e57",
+  "dataset": "gene",
+  "params": {
+    "mode": "community",
+    "alpha": 0.3,
+    "rho": 0.5,
+    "diffusion_steps": 2,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5,
+    "stats_strength": 0.5
+  },
+  "training_config": {
+    "data": "gene",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 2,
+    "diffusion_type": "stats",
+    "alpha": 0.3,
+    "rho": 0.5,
+    "detach": true,
+    "lambda_diff": 0.0,
+    "lambda_mod": 0.1,
+    "lambda_reg": 0.001,
+    "lambda_proto": 0.001,
+    "proto_temperature": 0.5,
+    "stats_strength": 0.5,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      64,
+      16
+    ],
+    "layers": [
+      64,
+      16,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.599274705349048,
+      "NMI": 0.030602350161678452,
+      "ARI": 0.038541784972638306,
+      "AMI": 0.029963825327738728,
+      "PUR": 0.599274705349048,
+      "F_score": 0.5163008926915843,
+      "Pair_F1": 0.5222129552404782
+    },
+    {
+      "ACC": 0.5657298277425205,
+      "NMI": 0.015878542326872705,
+      "ARI": 0.016229974991527535,
+      "AMI": 0.01522714763226779,
+      "PUR": 0.5657298277425205,
+      "F_score": 0.5018117693335956,
+      "Pair_F1": 0.514416609806024
+    },
+    {
+      "ACC": 0.5738893925657298,
+      "NMI": 0.014032451032210246,
+      "ARI": 0.020862584439602747,
+      "AMI": 0.013381333879339317,
+      "PUR": 0.5738893925657298,
+      "F_score": 0.5056905976373636,
+      "Pair_F1": 0.5151686015813935
+    }
+  ],
+  "runtime": 8.432,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/gene/community/20261203_231402_988980",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/gene_1c5ded1a6c09bb952e57.txt",
+  "stage": "broad"
+}

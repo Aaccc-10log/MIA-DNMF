@@ -1,0 +1,85 @@
+{
+  "experiment_id": "bf7bd17b22d9c4171d04",
+  "dataset": "karate",
+  "params": {
+    "mode": "community",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "diffusion_steps": 4,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1,
+    "stats_strength": 2.0
+  },
+  "training_config": {
+    "data": "karate",
+    "seed": 42,
+    "times": 3,
+    "epochs": 400,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0,
+    "warmup_epochs": 50,
+    "pre_iterations": 100,
+    "mode": "community",
+    "diffusion_steps": 4,
+    "diffusion_type": "stats",
+    "alpha": 0.1,
+    "rho": 0.9,
+    "detach": true,
+    "lambda_diff": 0.1,
+    "lambda_mod": 0.01,
+    "lambda_reg": 0.005,
+    "lambda_proto": 0.5,
+    "proto_temperature": 0.1,
+    "stats_strength": 2.0,
+    "stats_hidden": 16,
+    "eps": 1e-08,
+    "print_interval": 100,
+    "hidden_layers": [
+      16,
+      8
+    ],
+    "layers": [
+      16,
+      8,
+      2
+    ],
+    "device": "cuda"
+  },
+  "joint": false,
+  "runs": [
+    {
+      "ACC": 0.6176470588235294,
+      "NMI": 0.18895471154151858,
+      "ARI": 0.03914851969659897,
+      "AMI": 0.16330847602491755,
+      "PUR": 0.6176470588235294,
+      "F_score": 0.3695150115473441,
+      "Pair_F1": 0.6037735849056604
+    },
+    {
+      "ACC": 0.6176470588235294,
+      "NMI": 0.18895471154151858,
+      "ARI": 0.03914851969659897,
+      "AMI": 0.16330847602491755,
+      "PUR": 0.6176470588235294,
+      "F_score": 0.3695150115473441,
+      "Pair_F1": 0.6037735849056604
+    },
+    {
+      "ACC": 0.8235294117647058,
+      "NMI": 0.46584403704084376,
+      "ARI": 0.4020100502512563,
+      "AMI": 0.4531990278236311,
+      "PUR": 0.8235294117647058,
+      "F_score": 0.6956521739130435,
+      "Pair_F1": 0.7052631578947368
+    }
+  ],
+  "runtime": 9.025,
+  "result_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/CADDNMF_Stats/karate/community/20261204_002431_516921",
+  "log_path": "/home/lh/DNMF-2/MIA-DNMF/MIADNMF-Code/Log/GridSearch_Stats_Broad/logs/karate_bf7bd17b22d9c4171d04.txt",
+  "stage": "broad"
+}
